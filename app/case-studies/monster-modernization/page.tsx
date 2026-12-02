@@ -10,7 +10,8 @@ import { CaseNavFooter } from "../../_components/case-nav-footer";
 import { CaseFooter } from "../../_components/case-footer";
 import { getCaseStudyNav } from "../../_components/case-study-order";
 
-import { V2Hero } from "./_components/hero";
+import { CaseHero } from "../../_components/case-hero";
+import { OutcomeSummary, ProfilePreview } from "./_components/hero";
 import { DemoLabel, Figure } from "./_components/primitives";
 import { productVars } from "./_components/product-palette";
 import { InheritedProblems, OwnershipMap, PlatformStrip } from "./_diagrams/strategy";
@@ -78,7 +79,24 @@ export default function MonsterModernizationV2Page() {
       <CaseToc items={TOC_ITEMS} />
 
       <main id="main-content">
-        <V2Hero />
+        <CaseHero
+          tag="Monster Government Solutions"
+          title="Modernizing a live casework platform."
+          intro={
+            <>
+              When I joined, Monster Works had been in development for more than three years, and its navigation was
+              already deep and crowded. Working with Engineering and Product Owners, we modernized it in pieces: we rebuilt
+              the navigation, improved components and forms as capacity allowed, and left some low-use areas as they
+              were.
+            </>
+          }
+          pills={["Enterprise Modernization", "Information Architecture", "Design Systems", "Cross-Functional Collaboration"]}
+          pillBackground="#FFFFFF"
+          meta={[
+            { label: "Role", value: "UX Manager" },
+            { label: "Domain", value: "Public Sector / GovTech" },
+          ]}
+        />
 
         <CaseSection
           id="role"
@@ -89,6 +107,12 @@ export default function MonsterModernizationV2Page() {
             Caseworkers used Monster Works to assess job seekers, coordinate services, and place people in jobs. The
             same product supported different program rules in Ohio and Michigan.
           </p>
+          <p>
+            I was one of four designers on the platform. I was responsible for the navigation and information
+            architecture, and for the patterns we used for tables, change history, forms, and components.
+          </p>
+          <OutcomeSummary />
+          <ProfilePreview />
           <PlatformStrip />
           <OwnershipMap />
         </CaseSection>

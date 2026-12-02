@@ -127,28 +127,11 @@ function ProfileReconstruction() {
   );
 }
 
-export function V2Hero() {
+/** Outcome numbers and implemented initiatives, shown at the top of the first section. */
+export function OutcomeSummary() {
   return (
-    <header className="w-full bg-[#F6F7F9] px-4 pt-12 pb-14 sm:px-8 md:px-[max(2rem,calc((100vw-1180px)/2))] md:pt-[96px] md:pb-[72px]">
-      <div className="text-sm font-bold uppercase tracking-[0.05em] text-[#FF5733]">
-        Monster Government Solutions · Monster Works
-      </div>
-      <h1 className="mt-3.5 max-w-[880px] text-balance text-[clamp(34px,6vw,60px)] font-extrabold leading-[1.06] tracking-[-0.045em] text-[#0F172A]">
-        Modernizing a live casework platform.
-      </h1>
-      <p className="mt-5 max-w-[720px] text-lg leading-[1.55] text-[#334155]">
-        When I joined, Monster Works had been in development for more than three years, and its navigation was already
-        deep and crowded.
-        Working with Engineering and Product Owners, we modernized it in pieces: we rebuilt the navigation, improved
-        components and forms as capacity allowed, and left some low-use areas as they were.
-      </p>
-      <p className="mt-3 max-w-[720px] text-[16px] leading-[1.55] text-[#64748B]">
-        I was one of four designers on the platform. I was responsible for the navigation and information architecture,
-        and for the patterns we used for tables, change history, forms, and components.
-      </p>
-
-      {/* outcome strip */}
-      <div className="mt-10 grid grid-cols-2 border-t border-[#CBD5E1] lg:grid-cols-4">
+    <div className="mt-10 max-w-[1120px]">
+      <div className="grid grid-cols-2 border-t border-[#CBD5E1] lg:grid-cols-4">
         {STATS.map((s, i) => (
           <div
             key={s.label}
@@ -174,30 +157,34 @@ export function V2Hero() {
           </span>
         ))}
       </div>
-      {/* product view + annotations */}
-      <div className="mt-14">
-        <ProfileReconstruction />
-        <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)] md:items-start">
-          <div className="flex gap-3">
-            <Marker n={1} />
-            <span className="text-[14px] leading-[1.5] text-[#334155]">
-              <span className="font-semibold text-[#0F172A]">Six groups</span> replaced sixteen top-level Customer
-              Profile sections.
-            </span>
-          </div>
-          <div className="flex gap-3">
-            <Marker n={2} />
-            <span className="text-[14px] leading-[1.5] text-[#334155]">
-              <span className="font-semibold text-[#0F172A]">The original sections</span> moved inside the group that
-              matched their purpose.
-            </span>
-          </div>
-          <span className="border-t border-[#E2E8F0] pt-4 text-[12px] leading-[1.5] text-[#94A3B8] md:border-t-0 md:border-l md:pt-0 md:pl-6">
-            Reconstruction with representative data, not a production screenshot.
+    </div>
+  );
+}
+
+/** Reconstructed Customer Profile screen with its two annotations. */
+export function ProfilePreview() {
+  return (
+    <div className="mt-12 max-w-[1120px]">
+      <ProfileReconstruction />
+      <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.8fr)] md:items-start">
+        <div className="flex gap-3">
+          <Marker n={1} />
+          <span className="text-[14px] leading-[1.5] text-[#334155]">
+            <span className="font-semibold text-[#0F172A]">Six groups</span> replaced sixteen top-level Customer
+            Profile sections.
           </span>
         </div>
+        <div className="flex gap-3">
+          <Marker n={2} />
+          <span className="text-[14px] leading-[1.5] text-[#334155]">
+            <span className="font-semibold text-[#0F172A]">The original sections</span> moved inside the group that
+            matched their purpose.
+          </span>
+        </div>
+        <span className="border-t border-[#E2E8F0] pt-4 text-[12px] leading-[1.5] text-[#94A3B8] md:border-t-0 md:border-l md:pt-0 md:pl-6">
+          Reconstruction with representative data, not a production screenshot.
+        </span>
       </div>
-
-    </header>
+    </div>
   );
 }
