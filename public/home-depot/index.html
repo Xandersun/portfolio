@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio Presentation Preview — Prepared for The Home Depot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Self-contained: only the tokens and rules this page uses, copied from the
+     Home Depot mockup stylesheet. Shares nothing with the portfolio's CSS. */
+  :root {
+    --text-lead: clamp(1.25rem, 1.154rem + .385vw, 1.5rem);
+    --text-body: clamp(1.0625rem, 1.038rem + .096vw, 1.125rem);
+    --text-caption: clamp(.8125rem, .788rem + .096vw, .875rem);
+    --leading-section: 1.02;
+    --leading-lead: 1.3;
+    --leading-body: 1.55;
+    --leading-caption: 1.4;
+    --leading-eyebrow: 1.25;
+    --tracking-section: -.02em;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --space-1: .5rem;
+    --space-2: 1rem;
+    --space-3: clamp(1.5rem, 1.308rem + .769vw, 2rem);
+    --space-4: clamp(2rem, 1.538rem + 1.923vw, 3rem);
+    --space-5: clamp(3rem, 2.154rem + 3.462vw, 5rem);
+    --thd-orange: #F96302;
+    --bg: #0d0d0d;
+    --text: #fff;
+    --text-secondary: rgba(255, 255, 255, 0.72);
+    --font: 'Manrope', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  ol, ul { list-style: none; }
+
+  /* Equal ~8vw outer margins; columns top-aligned to each other (align-items),
+     and the row as a whole centered in the viewport (align-content). */
+  .preview {
+    display: grid;
+    min-height: 100vh;
+    /* Left track is exactly as wide as the two-line heading; the right
+       column takes everything else. */
+    grid-template-columns: min-content minmax(0, 1fr);
+    column-gap: clamp(4rem, 7vw, 7.5rem);
+    align-items: start;
+    align-content: center;
+    /* Content block capped at 90rem and centered as a unit; 8vw is the
+       minimum side margin. Text inside stays left-aligned. */
+    max-width: calc(90rem + 16vw);
+    margin-inline: auto;
+    padding: var(--space-5) 8vw;
+  }
+  .preview > .pane { min-width: 0; }
+
+  /* Trim line-box space above the cap height so the first lines of both
+     columns share one top edge. */
+  .preview .eyebrow,
+  .preview .intro > .section-heading:first-child { text-box: trim-start cap alphabetic; }
+
+  /* Uppercase orange labels: eyebrow + Areas of Focus */
+  .preview .eyebrow,
+  .preview .section-label {
+    font-size: calc(var(--text-caption) * 1.05);
+    line-height: var(--leading-eyebrow);
+    letter-spacing: .06em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--thd-orange);
+  }
+
+  /* Left column */
+  .preview .primary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .preview .preview-title {
+    margin-top: var(--space-2);
+    font-size: clamp(2.275rem, 3.05vw, 3.3rem);
+    line-height: var(--leading-section);
+    letter-spacing: var(--tracking-section);
+    font-weight: var(--weight-semibold);
+  }
+  .preview .preview-title span { display: block; white-space: nowrap; }
+  .preview .primary .section-label { margin-top: var(--space-4); }
+  .preview .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    font-size: calc(var(--text-caption) * 1.15);
+    line-height: var(--leading-caption);
+  }
+  .preview .pill {
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    font-weight: var(--weight-medium);
+    color: rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+  }
+
+  /* Right-column section headings: About This Presentation / Planned Case Studies */
+  .preview .section-heading {
+    font-size: calc(var(--text-lead) * 1.1);
+    line-height: var(--leading-lead);
+    font-weight: var(--weight-semibold);
+    color: var(--thd-orange);
+  }
+
+  /* Right column */
+  .preview .intro-body { margin-top: var(--space-2); }
+  .preview .intro-body p {
+    font-size: calc(var(--text-body) * 1.15);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+  }
+  .preview .intro-body p + p { margin-top: var(--space-2); }
+  .preview .planned { margin-top: var(--space-4); }
+  .preview .cases { margin-top: var(--space-1); }
+  .preview .case + .case { margin-top: var(--space-3); }
+  .preview .case .company {
+    display: block;
+    font-size: calc(var(--text-caption) * 1.15);
+    line-height: var(--leading-caption);
+    font-weight: var(--weight-medium);
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .preview .case .title {
+    display: block;
+    margin-top: calc(var(--space-1) / 2);
+    font-size: calc(var(--text-lead) * 1.04);
+    line-height: var(--leading-lead);
+    font-weight: var(--weight-medium);
+  }
+</style>
+</head>
+<body>
+  <main class="preview">
+    <header class="primary pane">
+      <p class="eyebrow">Prepared for The Home Depot</p>
+      <h1 class="preview-title"><span>Portfolio</span> <span>Presentation Preview</span></h1>
+      <h2 class="section-label" id="focus-heading">Areas of Focus</h2>
+      <ul class="pills" aria-labelledby="focus-heading">
+        <li class="pill">Strategic Problem Framing</li>
+        <li class="pill">Systems Thinking</li>
+        <li class="pill">End-to-End Journeys</li>
+        <li class="pill">Influencing Without Authority</li>
+        <li class="pill">Executive Storytelling</li>
+      </ul>
+    </header>
+
+    <section class="intro pane" aria-labelledby="about-heading">
+      <h2 class="section-heading" id="about-heading">About This Presentation</h2>
+      <div class="intro-body">
+        <p>I'm developing a supplemental presentation specifically for The Home Depot that builds upon my existing product design portfolio, bringing greater visibility to the strategic thinking behind the work.</p>
+        <p>The presentation will explore the business context, strategic decisions, organizational challenges, and interconnected customer experiences that shaped these initiatives, with particular emphasis on my experience in loyalty.</p>
+      </div>
+
+      <section class="planned" aria-labelledby="planned-heading">
+        <h2 class="section-heading" id="planned-heading">Planned Case Studies</h2>
+        <ul class="cases">
+          <li class="case"><span class="company">Marriott International</span><span class="title">Designing Through a Loyalty Merger</span></li>
+          <li class="case"><span class="company">Capital One</span><span class="title">Human-in-the-Loop AI</span></li>
+          <li class="case"><span class="company">Monster Government Solutions</span><span class="title">Legacy Platform Modernization</span></li>
+        </ul>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
