@@ -95,6 +95,8 @@ h4 { font-size: 18px; line-height: 1.4; font-weight: 700; }
 h5 { font-size: 16px; line-height: 1.4; font-weight: 700; }
 .pf-main figcaption { margin: 12px auto 0; max-width: var(--pf-measure); font-size: 14px; line-height: 1.5; font-style: normal; font-weight: 400; text-align: center; color: var(--pf-soft); }
 .pf-main figcaption em { font-style: normal; }
+/* product mockups align with the narrative, so their captions do too */
+.pf-main .dm-figure figcaption, .pf-main .dm-figure + figcaption { margin-left: 0; max-width: 860px; text-align: left; }
 
 /* ---------- Frame, reading widths, rhythm ---------- */
 .pf-frame { width: 100%; max-width: calc(var(--pf-frame) + 2 * var(--pf-gutter)); margin-inline: auto; padding-inline: var(--pf-gutter); }
@@ -121,17 +123,11 @@ section[id], footer[id] { scroll-margin-top: var(--pf-header-height); }
 
 /* ---------- Hero and metadata ---------- */
 .pf-hero { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pf-subsection); align-items: start; padding-top: 64px; }
-.pf-hero--stacked { grid-template-columns: 1fr; }
-.pf-hero--stacked > div:first-child { max-width: var(--pf-content); }
-.pf-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--pf-soft); margin-bottom: 8px; }
-.pf-headline { margin-top: 16px; font-size: 24px; line-height: 1.35; color: var(--pf-accent); }
-.pf-description { margin-top: 16px; max-width: var(--pf-measure); color: var(--pf-soft); }
+.pf-headline { margin-top: var(--space-3); font-size: 24px; line-height: 1.35; color: var(--pf-soft); }
 .pf-meta { background: var(--pf-panel); border: 1px solid var(--pf-border); border-radius: var(--pf-radius); padding: 24px; font-size: 14px; line-height: 1.5; }
 .pf-meta dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--pf-accent); }
 .pf-meta dd { margin: 2px 0 16px; }
 .pf-meta dl > :last-child, .pf-meta dl > div:last-child dd { margin-bottom: 0; }
-.pf-hero--stacked .pf-meta dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; }
-.pf-hero--stacked .pf-meta dd { margin-bottom: 0; }
 .pf-note { grid-column: 1 / -1; font-size: 14px; color: var(--pf-soft); border-left: 2px solid var(--pf-accent); padding-left: 12px; }
 
 /* ---------- Cards ---------- */
@@ -149,13 +145,15 @@ section[id], footer[id] { scroll-margin-top: var(--pf-header-height); }
 .pf-main .pf-takeaway { margin: 24px 0; padding: 0 0 0 16px; border: 0; border-left: 4px solid var(--pf-accent); font-size: 24px; line-height: 1.4; font-weight: 700; color: var(--pf-text); max-width: var(--pf-measure); }
 
 /* ---------- Next case study + footer ---------- */
-.pf-next { display: block; margin-top: var(--pf-section); padding: 24px 0; border-block: 1px solid var(--pf-border); }
+.pf-next { display: block; margin-top: var(--pf-section); padding: var(--space-4) 0; border-block: 1px solid var(--pf-border); }
 .pf-next-label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--pf-soft); }
-.pf-next-title { display: block; margin-top: 8px; font-size: 24px; line-height: 1.35; font-weight: 700; }
-.pf-next:hover .pf-next-title { color: var(--pf-accent); }
-.pf-footer { display: flex; justify-content: space-between; gap: 16px; border: 0; padding-block: 32px 256px; margin-top: var(--pf-subsection); font-size: 14px; }
-.pf-footer a:hover { color: var(--pf-accent); }
-@media (max-width: 700px) { .pf-footer { padding-bottom: 160px; } }
+.pf-next-title { display: block; margin-top: 8px; font-size: 24px; line-height: 1.35; font-weight: 700; color: var(--pf-accent); }
+.pf-next:hover .pf-next-title { text-decoration: underline; text-underline-offset: 5px; }
+.pf-footer { display: flex; justify-content: space-between; gap: 16px; border: 0; padding-block: 32px var(--pf-footer-bottom); margin-top: var(--pf-subsection); font-size: 14px; }
+.pf-footer a { color: var(--pf-accent); }
+.pf-footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
+:root { --pf-footer-bottom: 96px; }
+@media (max-width: 700px) { :root { --pf-footer-bottom: 64px; } }
 
 /* ---------- Interaction ---------- */
 a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 3px; }
@@ -168,7 +166,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 @media (max-width: 900px) {
   :root { --pf-section: 80px; }
   .pf-hero { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; }
-  .pf-hero--stacked .pf-meta dl { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {
   :root { --pf-section: 64px; --pf-subsection: 32px; --pf-gutter: 20px; --pf-header-height: 56px; }
@@ -176,7 +173,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
   h2 { font-size: 28px; }
   h3 { font-size: 22px; }
   .pf-headline { font-size: 20px; }
-  .pf-hero--stacked .pf-meta dl { grid-template-columns: 1fr; }
   /* Menu button; without JavaScript the links simply stay visible. */
   .pf-js .pf-menu-button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; background: none; border: 0; color: var(--pf-text); }
   .pf-menu-button span, .pf-menu-button span::before, .pf-menu-button span::after { display: block; width: 22px; height: 2px; background: currentColor; }
@@ -204,3 +200,79 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .pf-main > section > .pf-text > p { max-width: var(--pf-measure); }
 .pf-main > section > .pf-text > h2 { color: var(--pf-accent); margin: 0 0 24px; }
 .pf-main > section > h2.pf-h2-plain { color: var(--pf-text); }
+
+/* ---------- Connector standard ----------
+   1.5px standard / 2px emphasised, 8x8 open chevron, 24px shaft, 6px clearance, 6/4 dashes. */
+:root {
+  --cx-gray: #737373;
+  --cx-orange: var(--pf-accent);
+  --cx-right: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%208%27%3E%3Cpath%20d%3D%27M0%204H23M16%20.75L23%204L16%207.25%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.5%27/%3E%3C/svg%3E");
+  --cx-down: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%208%2024%27%3E%3Cpath%20d%3D%27M4%200V23M.75%2016L4%2023L7.25%2016%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.5%27/%3E%3C/svg%3E");
+  --cx-up: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%208%2024%27%3E%3Cpath%20d%3D%27M4%2024V1M.75%208L4%201L7.25%208%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.5%27/%3E%3C/svg%3E");
+  --cx-right-strong: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%208%27%3E%3Cpath%20d%3D%27M0%204H23M16%20.75L23%204L16%207.25%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27/%3E%3C/svg%3E");
+  --cx-down-strong: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%208%2024%27%3E%3Cpath%20d%3D%27M4%200V23M.75%2016L4%2023L7.25%2016%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27/%3E%3C/svg%3E");
+  --cx-right-short: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2020%208%27%3E%3Cpath%20d%3D%27M0%204H19M12%20.75L19%204L12%207.25%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27/%3E%3C/svg%3E");
+  --cx-dash: repeating-linear-gradient(90deg, var(--pf-accent) 0 6px, transparent 6px 10px);
+}
+
+/* ---------- Vertical rhythm (case studies only) ----------
+   Spacing follows content hierarchy. !important retires the per-page margins it replaces.
+   Diagram internals are untouched: only direct children of the text-flow containers are spaced. */
+:root { --sp-scale: 1; }
+@media (max-width: 1023px) { :root { --sp-scale: .8; } }
+@media (max-width: 700px) { :root { --sp-scale: .65; } }
+:root {
+  --sp-section: calc(96px * var(--sp-scale));
+  --sp-subsection: calc(48px * var(--sp-scale));
+  --sp-diagram: calc(32px * var(--sp-scale));
+  --sp-after-caption: calc(32px * var(--sp-scale));
+  --sp-heading: calc(24px * var(--sp-scale));
+  --sp-subheading: calc(20px * var(--sp-scale));
+  --sp-paragraph: calc(20px * var(--sp-scale));
+  --sp-caption: calc(16px * var(--sp-scale));
+  --sp-list: calc(16px * var(--sp-scale));
+  --sp-item: calc(12px * var(--sp-scale));
+}
+
+/* major sections (a wave divider splits the 96px evenly around itself) */
+.pf-main > section { margin-block: var(--sp-section) 0 !important; }
+.pf-main > .wave { margin-block: calc(var(--sp-section) / 2 - 7px) 0 !important; }
+.pf-main > .wave + section { margin-top: calc(var(--sp-section) / 2 - 7px) !important; }
+.pf-main ~ .pf-frame > .pf-next { margin-top: var(--sp-section) !important; }
+
+/* text flow */
+.pf-main :where(section, section > .col, section .text, .supporting, .theme) > :where(*) { margin-block: var(--sp-diagram) 0 !important; }
+.pf-main :where(section, section > .col, section .text, .supporting, .theme) > :where(figure + *) { margin-top: var(--sp-after-caption) !important; }
+.pf-main :where(section, section > .col, section .text, .supporting, .theme) > :where(:first-child) { margin-top: 0 !important; }
+.pf-main :where(section, section > .col, section .text, .supporting, .theme) > :where(p + p) { margin-top: var(--sp-paragraph) !important; }
+.pf-main :where(section, section > .col, section .text, .supporting, .theme) > :where(p + ul.bullets) { margin-top: var(--sp-list) !important; }
+.pf-main :where(section, section > .col, section .text, .supporting, .theme) > :where(* + h3, * + h4, * + .supporting, * + p.rs-group, * + p.step-label) { margin-top: var(--sp-subsection) !important; }
+.pf-main :where(section, section > .col, section .text, .supporting) > :where(* + .theme) { margin-top: calc(var(--sp-subsection) / 2) !important; padding-top: calc(var(--sp-subsection) / 2) !important; }
+.pf-main :where(section, section > .col, section .text, .supporting, .theme) > :where(h2 + *) { margin-top: var(--sp-heading) !important; }
+.pf-main :where(section, section > .col, section .text, .supporting, .theme) > :where(h3 + *, h4 + *, p.rs-group + *) { margin-top: var(--sp-subheading) !important; }
+.pf-main :where(section, section > .col, section .text, .supporting, .theme) > :where(p.note, p.rs-source) { margin-top: var(--sp-caption) !important; }
+.pf-main :where(section) > :where(p.evidence-label + h2) { margin-top: var(--sp-item) !important; }
+.pf-main :where(section, section > .col) > :where(p.step-label + h3) { margin-top: calc(var(--sp-item) * .75) !important; }
+
+.pf-main figure > figcaption { margin-top: var(--sp-caption) !important; margin-bottom: 0 !important; }
+.pf-main ul.bullets > li { margin-block: 0 !important; }
+.pf-main ul.bullets > li + li { margin-top: var(--sp-item) !important; }
+
+/* trailing margins inside containers must not add to the gap that follows them */
+.pf-main ol.rs-items > li:last-child,
+.pf-main .rs-example > ul:last-child,
+.pf-main .single-small > figure:last-child,
+.pf-main .pair-small > figure,
+.pf-main section > figure:last-child > table { margin-bottom: 0 !important; }
+.pf-main .text:empty { display: none; }
+.pf-main :where(section, section > .col) > :where(h3 + .text:empty + *) { margin-top: var(--sp-subheading) !important; }
+.pf-main ol.rs-items > li:last-child > :last-child { margin-bottom: 0 !important; }
+
+/* ---------- Project information box (all case studies) ---------- */
+:root { --meta-label: 14px; --meta-body: 16px; --meta-label-gap: 6px; --meta-field-gap: 24px; --meta-column-gap: 32px; --meta-pad: 32px; }
+@media (max-width: 700px) { :root { --meta-pad: 24px; } }
+.pf-meta { padding: var(--meta-pad); font-size: var(--meta-body); font-weight: 400; line-height: 1.5; }
+.pf-meta dt { margin: 0; font-size: var(--meta-label); font-weight: 600; color: var(--pf-accent); }
+.pf-meta dd { margin: var(--meta-label-gap) 0 var(--meta-field-gap); font-size: var(--meta-body); font-weight: 400; line-height: 1.5; }
+.pf-meta dl > dd:last-child, .pf-meta dl > div:last-child dd { margin-bottom: 0; }
+.pf-hero h1, .pf-headline { text-wrap: balance; }
