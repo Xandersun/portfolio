@@ -153,8 +153,9 @@ section[id], footer[id] { scroll-margin-top: var(--pf-header-height); }
 .pf-next-label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--pf-soft); }
 .pf-next-title { display: block; margin-top: 8px; font-size: 24px; line-height: 1.35; font-weight: 700; }
 .pf-next:hover .pf-next-title { color: var(--pf-accent); }
-.pf-footer { display: flex; justify-content: space-between; gap: 16px; border: 0; padding-block: 32px 48px; margin-top: var(--pf-subsection); font-size: 14px; }
+.pf-footer { display: flex; justify-content: space-between; gap: 16px; border: 0; padding-block: 32px 256px; margin-top: var(--pf-subsection); font-size: 14px; }
 .pf-footer a:hover { color: var(--pf-accent); }
+@media (max-width: 700px) { .pf-footer { padding-bottom: 160px; } }
 
 /* ---------- Interaction ---------- */
 a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 3px; }
