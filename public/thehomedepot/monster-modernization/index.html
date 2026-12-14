@@ -197,14 +197,6 @@ pre { background: #000; border: 1px solid var(--border); padding: .6rem; white-s
 .pf-main p.arc { margin-bottom: 8px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
 .pf-main p.principle { border-left: 4px solid var(--thd-orange); padding-left: 16px; font-weight: 700; }
 .principle span { display: block; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--thd-orange); }
-.pf-main > section > .primary-discovery { max-width: 100%; margin: 48px 0; padding: 40px 32px; border: 3px solid var(--thd-orange); border-radius: 4px; background: #120c08; }
-.pf-main .primary-discovery h3 { margin: 0 0 16px; font-size: 32px; line-height: 1.25; }
-.pf-main .primary-discovery p.rank { display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 4px; background: var(--thd-orange); color: var(--ink); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-.pf-main .primary-discovery h4 { margin: 24px 0 12px; }
-.pf-main .primary-discovery .block h4 { margin: 0 0 8px; color: var(--thd-orange); }
-.pf-main #retain h3 { margin-top: 48px; }
-.pf-main .objectives h3 { margin: 12px 0 8px; font-size: 20px; }
-@media (max-width: 700px) { .pf-main > section > .primary-discovery { padding: 24px 12px; } .pf-main .primary-discovery h3 { font-size: 24px; } }
 .model-link { font-weight: 700; text-decoration: underline; text-decoration-color: var(--thd-orange); text-underline-offset: 5px; }
 .criteria li { margin-bottom: 8px; }
 .model .diagram { padding: 24px; }
@@ -227,6 +219,11 @@ pre { background: #000; border: 1px solid var(--border); padding: .6rem; white-s
 .relation { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 24px 0; }
 .relation li { position: relative; display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 8px; text-align: center; font-size: 14px; font-weight: 700; background: var(--panel); border: 1px solid var(--border); border-top: 4px solid var(--thd-orange); border-radius: 4px; }
 .relation li + li::before { content: "→"; position: absolute; left: -21px; top: 50%; transform: translateY(-50%); color: var(--thd-orange); }
+.relation.process li { flex-direction: column; justify-content: flex-start; gap: 8px; padding: 16px; }
+.relation.process span { font-weight: 400; line-height: 1.5; color: var(--soft); }
+.discoveries .block { display: flex; flex-direction: column; }
+.discoveries .principle { margin-top: auto; }
+#challenge figure { max-width: var(--pf-content); margin-left: 0; margin-right: 0; }
 .pf-main > section > .architecture { max-width: 100%; border: 3px solid var(--thd-orange); border-radius: 4px; padding: 16px 24px; background: #120c08; }
 .architecture figure { margin: 0; }
 .theme { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
@@ -241,8 +238,6 @@ pre { background: #000; border: 1px solid var(--border); padding: .6rem; white-s
 .pair-small .s-grid > .zone:last-child { grid-column: 1 / -1; }
 .pair-small .two.wide-left { grid-template-columns: 1fr; }
 .pair-small .kpis { grid-template-columns: 1fr 1fr; }
-.pf-main .lead-primary h4 { margin: 0 0 16px; font-size: 24px; line-height: 1.3; }
-.pf-main .lead-primary { margin: 16px 0 16px; }
 #leadership .block h4 { margin-bottom: 12px; }
 .xprod .diagram { padding: 24px; }
 .pf-main .xprod p.layer-name { max-width: none; margin: 0 0 12px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--thd-orange); }
@@ -254,7 +249,7 @@ pre { background: #000; border: 1px solid var(--border); padding: .6rem; white-s
 .branch2 { border: 1px solid #555; border-radius: 4px; padding: 16px; }
 .branch2 strong { display: block; margin-bottom: 12px; }
 .branch2 ul { grid-template-columns: 1fr; }
-.outcome { background: #fff; color: var(--ink); border-radius: 4px; padding: 16px; font-weight: 700; }
+.outcome { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 15px; font-weight: 700; }
 .pf-main h4.support-title { margin: 48px 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--soft); }
 .support { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; align-items: start; padding-top: 16px; border-top: 1px solid var(--border); }
 .support figure { margin: 0; min-width: 0; font-size: 12px; }
@@ -288,34 +283,15 @@ pre { background: #000; border: 1px solid var(--border); padding: .6rem; white-s
 <main class="pf-frame pf-main">
 <section id="summary">
 <h2>Executive Summary</h2>
-
-<p>The organization recognized the need to modernize its enterprise workforce development platform, but modernization itself had not been clearly defined.</p>
-<p>The platform supported complex workflows, multiple user populations and evolving business requirements. New capabilities were being introduced while existing experience limitations continued to affect the broader product.</p>
-<p>As UX Manager, I began by auditing the platform to identify its most significant opportunities for improvement, particularly where existing experience limitations intersected with new feature requirements.</p>
-<p>Rather than treating modernization as a single redesign initiative, I approached it as an ongoing product strategy.</p>
-<p>Some improvements required dedicated initiatives. Others could be incorporated into existing feature development.</p>
-<p>The objective was to improve the platform systematically without unnecessarily disrupting ongoing delivery or replacing functionality that continued to serve users effectively.</p>
+<p>The organization recognized the need to modernize its enterprise workforce development platform, but had not clearly defined what modernization meant. As UX Manager, I audited the platform to identify opportunities where existing experience limitations intersected with emerging business and product requirements.</p>
+<p>Rather than approaching modernization as a single redesign initiative, I developed a strategy that balanced dedicated structural improvements with incremental changes introduced through ongoing product development, while preserving functionality that continued to serve users effectively.</p>
 </section>
 <section id="challenge"><h2>From Modernization Mandate to Product Strategy</h2>
-<p>Stakeholders recognized that the platform needed modernization, but modernization itself had not been sufficiently defined.</p>
-<p>I conducted an audit of the existing platform to identify the most significant opportunities for improvement, particularly in relation to new capabilities being introduced through ongoing product development.</p>
-<p>The challenge was not simply determining what needed to change, but determining how modernization could become part of the platform's continued evolution.</p>
+<figure><ol class="relation process"><li><strong>Modernization Mandate</strong><span>Broad organizational objective without a clearly defined scope.</span></li><li><strong>Platform Audit</strong><span>Evaluate existing experiences alongside emerging product requirements.</span></li><li><strong>Opportunity Identification</strong><span>Identify structural limitations and incremental improvement opportunities.</span></li><li><strong>Product Strategy</strong><span>Determine what to modernize, how to deliver it, and what to preserve.</span></li></ol><figcaption>A retrospective representation of the strategic approach, not an original historical process artifact.</figcaption></figure>
 </section>
 <section id="discoveries"><h2>Three Strategic Discoveries</h2>
-<h3>01 — Defining What Modernization Means</h3>
-<p>Translate a broadly defined modernization objective into actionable areas of improvement, connecting existing platform limitations with emerging product requirements.</p>
-<p class="principle"><span>Strategic principle:</span> Establish the purpose of modernization before determining its scope.</p>
-<div class="primary-discovery" id="paths"><p class="rank">Primary strategic discovery</p>
-<h3>02 — Modernizing Without Interrupting Product Delivery</h3>
-<p>Modernization was not a single, isolated initiative. Some improvements required dedicated efforts because of their scope and cross-platform dependencies. Others could be introduced organically through ongoing feature development.</p>
-<p class="principle"><span>Strategic principle:</span> Modernization and product delivery should reinforce one another rather than compete for resources unnecessarily.</p>
-<p><a class="model-link" href="#investment">See the connected decision model ↓</a></p>
-</div>
-<div id="retain"><h3>03 — Preserving Established Value</h3>
-<p>Modernization does not require replacing every existing interaction or capability. Established functionality should be evaluated against the value of changing it, the needs of existing users and the implications for ongoing delivery.</p>
-<p class="principle"><span>Strategic principle:</span> Modernize where change creates meaningful value, not simply where change is possible.</p>
-
-</div>
+<div class="blocks three-up discoveries"><div class="block"><h4>01 — Defining What Modernization Means</h4><p>A broad objective becomes actionable once it is tied to specific platform limitations and emerging product requirements.</p><p class="principle"><span>Strategic principle:</span> Establish the purpose of modernization before determining its scope.</p></div><div class="block" id="paths"><h4>02 — Modernizing Without Interrupting Product Delivery</h4><p>Scope and cross-platform dependencies called for dedicated efforts in some areas. Other improvements could arrive through feature development.</p><p><a class="model-link" href="#investment">See the connected decision model ↓</a></p><p class="principle"><span>Strategic principle:</span> Modernization and product delivery should reinforce one another rather than compete for resources unnecessarily.</p></div><div class="block" id="retain"><h4>03 — Preserving Established Value</h4><p>Established functionality has to be weighed against the value of changing it, the needs of existing users and the effect on delivery.</p><p class="principle"><span>Strategic principle:</span> Modernize where change creates meaningful value, not simply where change is possible.</p></div></div>
+<p>Modernization is not a separate destination. It is a deliberate approach to how the product evolves.</p>
 </section>
 <section id="investment"><h2>Modernization as an Investment Decision</h2>
 <p>Modernization requires two distinct decisions: determining what warrants change and determining how that change should be delivered alongside existing product commitments.</p>
@@ -328,9 +304,6 @@ pre { background: #000; border: 1px solid var(--border); padding: .6rem; white-s
 <h3>Strategic Trade-Off</h3>
 <p class="pf-takeaway">Treating every improvement as a dedicated initiative risks disrupting product delivery. Treating every improvement as incremental risks leaving structural problems unresolved.</p>
 </section>
-<section id="approach"><h2>Strategic Objectives</h2>
-<ol class="stages objectives"><li><b>01</b><h3>Define Direction</h3><p>Translate an ambiguous modernization mandate into actionable product priorities.</p></li><li><b>02</b><h3>Focus Investment</h3><p>Identify improvements that warrant dedicated modernization efforts.</p></li><li><b>03</b><h3>Maintain Momentum</h3><p>Integrate appropriate improvements into ongoing feature development.</p></li><li><b>04</b><h3>Preserve Value</h3><p>Retain established capabilities where change offers insufficient benefit.</p></li></ol>
-<blockquote class="pf-takeaway">Modernization is not a separate destination. It is a deliberate approach to how the product evolves.</blockquote></section>
 <section id="system" class="evidence"><p class="evidence-label">Strategic evidence</p><h2>01 — Understanding the Enterprise Ecosystem</h2>
 <p>Modernization begins with understanding the relationships between the people using the platform, the information they depend on, the capabilities supporting their work and the outcomes the platform enables.</p>
 <p>Evaluating these relationships provides a foundation for distinguishing localized experience improvements from broader structural opportunities.</p>
@@ -393,12 +366,10 @@ pre { background: #000; border: 1px solid var(--border); padding: .6rem; white-s
 <h3>Shaping Product Direction Beyond Design Execution</h3>
 <p>My role extended beyond leading UX execution. It involved challenging requirements, identifying broader opportunities for improvement and connecting individual product decisions to the platform's continued evolution.</p>
 <h3>Three Leadership Contributions</h3>
-<div class="primary-discovery lead-primary"><p class="rank">Primary contribution</p>
-<h4>01 — Challenging Requirements</h4>
+<div class="blocks three-up"><div class="block"><h4>01 — Challenging Requirements</h4>
 <p>I approached product requirements as a starting point for understanding the underlying business and user needs rather than as predetermined solutions.</p>
 <p>This created opportunities to evaluate whether the requested capability addressed the underlying problem, whether alternative approaches could provide greater value and whether the solution could benefit other areas of the platform.</p>
-</div>
-<div class="blocks two-up"><div class="block"><h4>02 — Balancing Competing Priorities</h4><p>Modernizing an active enterprise platform required balancing new business requirements with established user workflows, existing product capabilities and ongoing delivery commitments.</p>
+</div><div class="block"><h4>02 — Balancing Competing Priorities</h4><p>Modernizing an active enterprise platform required balancing new business requirements with established user workflows, existing product capabilities and ongoing delivery commitments.</p>
 <p>The objective was to accommodate evolving business needs without introducing unnecessary complexity or compromising the value of existing functionality.</p>
 </div><div class="block"><h4>03 — Adapting Cross-Functional Collaboration</h4><p>The collaboration model varied according to the initiative.</p>
 <p>For some initiatives, UX established an initial direction independently. For others, direction was developed collaboratively with Product Owners. Engineering became involved as solutions evolved, helping connect experience objectives with implementation considerations.</p>
