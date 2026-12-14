@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Portfolio design system: landing page + case studies.
+   Independent of styles.css (the slide deck). Shared classes use "pf-".
+
+   Cascade: pf-base (reset, tokens)  <  page (each page's own <style>)
+            <  unlayered rules below (the standards no page may override).
+   ========================================================================== */
+@layer pf-base, page;
+
+@layer pf-base {
+  :root {
+    /* approved palette */
+    --pf-bg: #0D0D0D;
+    --pf-panel: #151515;
+    --pf-border: #2E2E2E;
+    --pf-text: #FFFFFF;
+    --pf-soft: #BDBDBD;
+    --pf-accent: #F96302;
+    --pf-on-accent: #0D0D0D;       /* white on orange is only 3:1; use dark text */
+
+    /* layout */
+    --pf-frame: 1104px;
+    --pf-content: 896px;
+    --pf-measure: 700px;
+    --pf-gutter: 24px;
+    --pf-section: 96px;
+    --pf-subsection: 48px;
+    --pf-radius: 4px;
+    --pf-header-height: 64px;
+
+    /* names the page styles already use */
+    --bg: var(--pf-bg);
+    --panel: var(--pf-panel);
+    --border: var(--pf-border);
+    --text: var(--pf-text);
+    --soft: var(--pf-soft);
+    --ink: var(--pf-on-accent);
+    --thd-orange: var(--pf-accent);
+    --text-secondary: var(--pf-soft);
+    --text-muted: var(--pf-soft);
+    --rule: var(--pf-border);
+    --rule-strong: var(--pf-border);
+    --font: 'Manrope', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    /* type scale */
+    --text-display: 48px;
+    --text-section: 32px;
+    --text-project: 32px;
+    --text-lead: 24px;
+    --text-body: 18px;
+    --text-caption: 14px;
+    --text-eyebrow: 12px;
+    --leading-display: 1.15;
+    --leading-section: 1.2;
+    --leading-project: 1.2;
+    --leading-lead: 1.35;
+    --leading-body: 1.55;
+    --leading-caption: 1.5;
+    --leading-eyebrow: 1.3;
+    --tracking-display: -.02em;
+    --tracking-section: -.01em;
+    --tracking-project: -.01em;
+    --tracking-eyebrow: .04em;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --content-measure: 40rem;
+    --page-gutter: var(--pf-gutter);
+    --motion-duration: .3s;
+    --space-1: .5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+    --space-5: 3rem;
+    --space-6: 6rem;
+    --space-7: 6rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--pf-bg); color: var(--pf-text); font-family: var(--font);
+    font-size: var(--text-body); line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
+  }
+  ol, ul { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+}
+
+/* ---------- Typography ---------- */
+h1 { font-size: 48px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+h2 { font-size: 32px; line-height: 1.2; font-weight: 500; letter-spacing: -.01em; }
+h3 { font-size: 24px; line-height: 1.35; font-weight: 700; }
+h4 { font-size: 18px; line-height: 1.4; font-weight: 700; }
+h5 { font-size: 16px; line-height: 1.4; font-weight: 700; }
+.pf-main figcaption { margin: 12px auto 0; max-width: var(--pf-measure); font-size: 14px; line-height: 1.5; font-style: normal; font-weight: 400; text-align: center; color: var(--pf-soft); }
+.pf-main figcaption em { font-style: normal; }
+
+/* ---------- Frame, reading widths, rhythm ---------- */
+.pf-frame { width: 100%; max-width: calc(var(--pf-frame) + 2 * var(--pf-gutter)); margin-inline: auto; padding-inline: var(--pf-gutter); }
+.pf-main { display: block; }
+.pf-main > section { display: flow-root; margin: var(--pf-section) 0 0; scroll-margin-top: calc(var(--pf-header-height) + 16px); }
+.pf-main > section:first-child { margin-top: var(--pf-subsection); }
+.pf-main > section > h2 { color: var(--pf-accent); margin: 0 0 24px; max-width: var(--pf-content); }
+.pf-main > section > h3,
+.pf-main > section > div:not([class]) > h3,
+.pf-main > section > .pf-text > h3 { margin-top: var(--pf-subsection); margin-bottom: 16px; }
+.pf-main > section > h2 + h3, .pf-main > section > .pf-text > h3:first-child { margin-top: 0; }
+.pf-main p:not(figure p) { max-width: var(--pf-measure); }
+
+/* ---------- Site header ---------- */
+.pf-header { position: sticky; top: 0; z-index: 30; height: var(--pf-header-height); background: var(--pf-bg); border-bottom: 1px solid var(--pf-border); }
+/* anchor targets stop below the sticky header */
+section[id], footer[id] { scroll-margin-top: var(--pf-header-height); }
+.pf-header-row { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; height: calc(var(--pf-header-height) - 1px); }
+.pf-brand { font-size: 18px; font-weight: 700; }
+.pf-primary { display: flex; gap: 32px; font-size: 14px; font-weight: 600; }
+.pf-primary a[aria-current] { color: var(--pf-accent); }
+.pf-primary a:hover, .pf-brand:hover { color: var(--pf-accent); }
+.pf-menu-button { display: none; }
+
+/* ---------- Hero and metadata ---------- */
+.pf-hero { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pf-subsection); align-items: start; padding-top: 64px; }
+.pf-hero--stacked { grid-template-columns: 1fr; }
+.pf-hero--stacked > div:first-child { max-width: var(--pf-content); }
+.pf-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--pf-soft); margin-bottom: 8px; }
+.pf-headline { margin-top: 16px; font-size: 24px; line-height: 1.35; color: var(--pf-accent); }
+.pf-description { margin-top: 16px; max-width: var(--pf-measure); color: var(--pf-soft); }
+.pf-meta { background: var(--pf-panel); border: 1px solid var(--pf-border); border-radius: var(--pf-radius); padding: 24px; font-size: 14px; line-height: 1.5; }
+.pf-meta dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--pf-accent); }
+.pf-meta dd { margin: 2px 0 16px; }
+.pf-meta dl > :last-child, .pf-meta dl > div:last-child dd { margin-bottom: 0; }
+.pf-hero--stacked .pf-meta dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; }
+.pf-hero--stacked .pf-meta dd { margin-bottom: 0; }
+.pf-note { grid-column: 1 / -1; font-size: 14px; color: var(--pf-soft); border-left: 2px solid var(--pf-accent); padding-left: 12px; }
+
+/* ---------- Cards ---------- */
+.pf-card, .pf-main :is(.card, .block, .option, .alt:not(.selected), .panelbox, .art, .summary) {
+  background: var(--pf-panel); border-radius: var(--pf-radius); box-shadow: none;
+}
+
+/* ---------- Tables ---------- */
+.pf-main table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; line-height: 1.55; text-align: left; }
+.pf-main :is(th, td) { text-align: left; vertical-align: top; padding: 14px 12px; border: 0; border-bottom: 1px solid var(--pf-border); overflow-wrap: break-word; }
+.pf-main thead th { background: none; color: var(--pf-accent); border-bottom: 2px solid var(--pf-accent); }
+.pf-main tbody th { font-weight: 700; color: var(--pf-text); }
+
+/* ---------- Strategic takeaway ---------- */
+.pf-main .pf-takeaway { margin: 24px 0; padding: 0 0 0 16px; border: 0; border-left: 4px solid var(--pf-accent); font-size: 24px; line-height: 1.4; font-weight: 700; color: var(--pf-text); max-width: var(--pf-measure); }
+
+/* ---------- Next case study + footer ---------- */
+.pf-next { display: block; margin-top: var(--pf-section); padding: 24px 0; border-block: 1px solid var(--pf-border); }
+.pf-next-label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--pf-soft); }
+.pf-next-title { display: block; margin-top: 8px; font-size: 24px; line-height: 1.35; font-weight: 700; }
+.pf-next:hover .pf-next-title { color: var(--pf-accent); }
+.pf-footer { display: flex; justify-content: space-between; gap: 16px; border: 0; padding-block: 32px 48px; margin-top: var(--pf-subsection); font-size: 14px; }
+.pf-footer a:hover { color: var(--pf-accent); }
+
+/* ---------- Interaction ---------- */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  :root { --pf-section: 80px; }
+  .pf-hero { grid-template-columns: 1fr; gap: 32px; padding-top: 48px; }
+  .pf-hero--stacked .pf-meta dl { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  :root { --pf-section: 64px; --pf-subsection: 32px; --pf-gutter: 20px; --pf-header-height: 56px; }
+  h1 { font-size: 36px; }
+  h2 { font-size: 28px; }
+  h3 { font-size: 22px; }
+  .pf-headline { font-size: 20px; }
+  .pf-hero--stacked .pf-meta dl { grid-template-columns: 1fr; }
+  /* Menu button; without JavaScript the links simply stay visible. */
+  .pf-js .pf-menu-button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; background: none; border: 0; color: var(--pf-text); }
+  .pf-menu-button span, .pf-menu-button span::before, .pf-menu-button span::after { display: block; width: 22px; height: 2px; background: currentColor; }
+  .pf-menu-button span { position: relative; }
+  .pf-menu-button span::before, .pf-menu-button span::after { content: ""; position: absolute; left: 0; }
+  .pf-menu-button span::before { top: -7px; }
+  .pf-menu-button span::after { top: 7px; }
+  .pf-menu-button[aria-expanded="true"] span { background: transparent; }
+  .pf-menu-button[aria-expanded="true"] span::before { top: 0; background: var(--pf-text); transform: rotate(45deg); }
+  .pf-menu-button[aria-expanded="true"] span::after { top: 0; background: var(--pf-text); transform: rotate(-45deg); }
+  .pf-js .pf-primary { display: none; position: absolute; z-index: 20; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px var(--pf-gutter) 16px; background: var(--pf-bg); border-bottom: 1px solid var(--pf-border); font-size: 18px; }
+  .pf-js .pf-primary.pf-open { display: flex; }
+  .pf-js .pf-primary a { padding: 10px 0; }
+  .pf-main thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pf-main :is(table, tbody, tr, th, td) { display: block; width: 100% !important; }
+  .pf-main tr { border-bottom: 1px solid var(--pf-border); padding: 8px 0; }
+  .pf-main :is(th, td) { border: 0; padding: 3px 0; }
+  .pf-main tbody th { color: var(--pf-accent); }
+  .pf-main td[data-h]::before { content: attr(data-h) ": "; color: var(--pf-soft); font-weight: 700; }
+}
+
+/* ---------- Content width: text and components 896px, figures the full frame ---------- */
+.pf-main > section > :not(figure, .pf-wide, .pf-text) { max-width: var(--pf-content); }
+.pf-main > section > .pf-text > :not(figure, .pf-wide) { max-width: var(--pf-content); }
+.pf-main > section > .pf-text > p { max-width: var(--pf-measure); }
+.pf-main > section > .pf-text > h2 { color: var(--pf-accent); margin: 0 0 24px; }
+.pf-main > section > h2.pf-h2-plain { color: var(--pf-text); }

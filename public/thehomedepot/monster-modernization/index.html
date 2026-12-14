@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modernizing an Enterprise Workforce Development Platform</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/thehomedepot/assets/css/portfolio.css">
+<script src="/thehomedepot/assets/js/portfolio.js" defer></script>
+<style>
+@layer page {
+:root { --block: #5C5C5C; }
+html, body { height: auto; }
+h1 { font-size: var(--text-project); line-height: var(--leading-project); letter-spacing: var(--tracking-project); font-weight: var(--weight-semibold); max-width: 62rem; }
+h2 { font-size: var(--text-lead); line-height: var(--leading-lead); font-weight: 700; margin-bottom: var(--space-2); }
+h3 { font-size: var(--text-body); font-weight: 700; color: var(--thd-orange); margin: var(--space-3) 0 var(--space-1); }
+main p { margin-bottom: var(--space-2); }
+main ul.bullets { list-style: disc; padding-left: 1.25rem; margin-bottom: var(--space-2); }
+.bullets li + li { margin-top: .25rem; }
+.bullets li::marker { color: var(--thd-orange); }
+.group { display: flow-root; }
+.aside { float: right; width: 48%; margin: 0 0 var(--space-3) var(--space-3); }
+.summary { background: var(--panel); border-top: 4px solid var(--thd-orange); padding: var(--space-2); font-size: var(--text-caption); }
+.summary h2 { font-size: var(--text-body); }
+.summary dt { color: var(--thd-orange); font-weight: 700; }
+.summary dd { margin: 0 0 var(--space-2); }
+.summary dd:last-child { margin-bottom: 0; }
+figure { margin: var(--space-3) 0; }
+figure.aside { margin: 0 0 var(--space-3) var(--space-3); }
+figcaption { margin-top: var(--space-1); font-size: var(--text-caption); line-height: var(--leading-caption); color: #BDBDBD; text-align: center; }
+.diagram { border: 1px solid var(--border); padding: var(--space-2); font-size: var(--text-caption); line-height: var(--leading-caption); text-align: center; }
+.node { background: var(--panel); border: 1px solid var(--border); padding: .6rem .5rem; }
+.node.orange { background: var(--thd-orange); border-color: var(--thd-orange); color: var(--ink); font-weight: 700; }
+.inputs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.chain { max-width: 20rem; margin: var(--space-3) auto; text-align: center; font-size: var(--text-caption); }
+.chain li + li::before { content: ""; position: absolute; bottom: calc(100% + 1px); left: 50%; width: 2px; height: 18px; margin-left: -1px; background: var(--thd-orange); }
+.chain li { position: relative; }
+.chain li + li { margin-top: 18px; }
+.big { font-size: var(--text-project); line-height: var(--leading-project); font-weight: var(--weight-semibold); color: var(--thd-orange); }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: var(--space-2) 0 var(--space-3); font-size: var(--text-caption); line-height: var(--leading-body); }
+th, td { text-align: left; vertical-align: top; padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--rule-strong); overflow-wrap: break-word; }
+thead th { color: var(--thd-orange); border-bottom: 2px solid var(--thd-orange); }
+tbody th { font-weight: 700; }
+.areas col:nth-child(1), .areas col:nth-child(2) { width: 25%; }
+blockquote { border-left: 4px solid var(--thd-orange); padding-left: var(--space-2); margin: var(--space-3) 0; font-size: var(--text-lead); line-height: var(--leading-lead); font-weight: 700; }
+@media (max-width: 700px) {
+.aside, figure.aside { float: none; width: auto; margin: 0 0 var(--space-3); }
+thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+table, tbody, tr, th, td { display: block; width: 100%; }
+tr { border-bottom: 1px solid var(--rule-strong); padding: .75rem 0; }
+th, td { border: 0; padding: .15rem 0; }
+tbody th { color: var(--thd-orange); }
+}
+.arrow { color: var(--thd-orange); font-size: 1.25rem; line-height: 1.4; text-align: center; }
+.system .grp { border: 1px solid var(--border); padding: .5rem; }
+.system .grp strong { display: block; color: var(--thd-orange); margin-bottom: .4rem; }
+.system .inputs li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.narrow { max-width: 20rem; margin: 0 auto; }
+.bar { display: block; height: 8px; background: var(--block); }
+.mock-label { font-weight: 700; color: var(--thd-orange); text-transform: uppercase; margin-bottom: var(--space-1); }
+.check { display: flex; align-items: center; gap: .5rem; }
+.check > i:first-child { width: 12px; height: 12px; flex: none; border: 1px solid #BDBDBD; }
+.pin { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--thd-orange); color: var(--ink); font-size: .75rem; }
+.panel { background: var(--panel); border: 1px solid var(--border); padding: .75rem; display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.cols { display: flex; align-items: flex-end; gap: 6px; height: 70px; }
+.cols i { flex: 1; background: var(--block); }
+.cols i:nth-child(4) { background: var(--thd-orange); }
+.meters { display: grid; gap: .9rem; padding-top: .4rem; }
+.meters span { height: 10px; background: var(--border); }
+.meters i { display: block; height: 100%; background: var(--thd-orange); }
+.panel svg { width: 100%; height: 70px; }
+.c-row { display: flex; align-items: center; gap: .4rem; }
+.c-field { width: 25%; height: 22px; border: 1px solid #9A9A9A; }
+.c-field.grow { flex: 1; }
+.c-btn { width: 44px; height: 22px; flex: none; background: var(--thd-orange); }
+.c-drop { display: flex; justify-content: center; padding: .5rem; border: 1px dashed #9A9A9A; }
+.head { justify-content: space-between; border-bottom: 1px solid #9A9A9A; padding-bottom: .4rem; }
+.c-title { width: 55%; height: 14px; background: #E0E0E0; }
+.c-table { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.c-table span { height: 11px; background: var(--block); }
+.c-table span:nth-child(-n+3) { background: #9A9A9A; }
+.c-check, .c-radio { width: 18px; height: 18px; flex: none; border: 2px solid var(--thd-orange); }
+.c-radio { border-radius: 50%; }
+.metrics li + li { margin-top: var(--space-2); }
+.metrics .big { display: block; }
+.summary p { margin-bottom: var(--space-1); }
+.summary p:last-child { margin-bottom: 0; }
+.summary p strong { color: var(--thd-orange); }
+.system .grp.who { border-color: var(--thd-orange); }
+.system .who .node { border-color: var(--thd-orange); }
+.system .data .node { border-radius: 50% / 22%; background: #333333; }
+.search { text-align: left; padding: .75rem; }
+.zone { position: relative; border: 1px solid var(--border); background: var(--panel); padding: .6rem; display: grid; gap: .5rem; align-content: start; min-width: 0; }
+.zone > .pin { position: absolute; top: -8px; right: -6px; }
+.zlabel { font-weight: 700; }
+.s-grid { display: grid; grid-template-columns: 1fr 1.4fr 1.1fr; gap: .5rem; margin-top: .6rem; }
+.hit { display: grid; gap: 4px; padding: .4rem; border: 1px solid var(--border); }
+.hit.top { border: 2px solid var(--thd-orange); }
+.annot { margin-top: var(--space-1); font-size: var(--text-caption); line-height: var(--leading-caption); }
+.annot li { display: flex; gap: .5rem; align-items: flex-start; }
+.annot li + li { margin-top: .4rem; }
+.topbar { display: flex; gap: 4px; padding-bottom: .4rem; border-bottom: 1px solid var(--border); }
+.topbar i { width: 6px; height: 6px; border-radius: 50%; background: #9A9A9A; }
+.login { max-width: 17rem; margin: 0 auto; border: 1px solid var(--border); background: var(--panel); padding: .75rem; display: grid; gap: .5rem; justify-items: center; }
+.login .topbar { justify-self: stretch; }
+.login .c-field { width: 80%; }
+.fork { height: 36px; width: calc(50% + .375rem); margin: 0 auto; border: 2px solid var(--thd-orange); border-bottom: 0; position: relative; top: 18px; margin-bottom: 18px; }
+.node.orange.narrow + .fork::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: 18px; width: 2px; margin-left: -1px; background: var(--thd-orange); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.two > * { min-width: 0; }
+.wire { border: 2px solid var(--thd-orange); padding: .6rem; text-align: left; }
+.wire > strong { display: block; margin: .5rem 0; }
+.widgets { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.widget { background: var(--panel); border: 1px solid var(--border); padding: .45rem; display: grid; gap: 5px; align-content: start; }
+.widget:last-child { grid-column: 1 / -1; }
+.dashboard { text-align: left; display: grid; gap: .5rem; }
+.dashboard .mock-label { margin: 0; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.kpi { gap: .4rem; }
+.kpi b { width: 45%; height: 22px; background: #E0E0E0; }
+.two.wide-left { grid-template-columns: 1.5fr 1fr; gap: .5rem; }
+.grid-table { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 8px 6px; }
+.grid-table span { height: 8px; background: var(--block); }
+.grid-table span:nth-child(-n+4) { background: #9A9A9A; }
+.devices { display: grid; grid-template-columns: 5fr 3fr 1.6fr; gap: var(--space-2); align-items: end; }
+.device > span { display: block; margin-top: .5rem; }
+.screen { border: 2px solid #9A9A9A; border-radius: 4px; padding: .5rem; display: grid; gap: .5rem; align-content: start; background: var(--panel); }
+.desktop .screen { height: 190px; }
+.tablet .screen { height: 210px; }
+.mobile .screen { height: 190px; padding: .35rem; border-radius: 4px; }
+.r-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.r-kpis i { height: 22px; background: var(--block); }
+.r-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: .5rem; align-items: center; }
+.r-list { display: grid; gap: 8px; }
+.tablet .r-body, .mobile .r-body { grid-template-columns: 1fr; }
+.mobile .r-kpis { grid-template-columns: 1fr; gap: 3px; }
+.mobile .r-kpis i { height: 12px; }
+.mobile .cols { height: 40px; gap: 2px; }
+.mobile .r-list { gap: 5px; }
+.d2d { text-align: left; }
+.example + .example { margin-top: var(--space-3); }
+.ex-title { display: block; margin-bottom: .75rem; }
+.side { border: 1px solid #9A9A9A; padding: .75rem; display: grid; gap: .5rem; align-content: start; }
+.spec-side { border: 1px dashed var(--thd-orange); }
+.tag-label { justify-self: start; background: var(--thd-orange); color: var(--ink); font-weight: 700; padding: .1rem .5rem; }
+.sub { color: #BDBDBD; text-transform: uppercase; font-weight: 700; margin-top: .25rem; }
+.parts { display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
+.parts li { display: flex; align-items: center; gap: .35rem; }
+.state { display: grid; gap: .25rem; }
+.err { border: 1px solid var(--thd-orange); padding: .5rem; }
+.ph { display: grid; gap: .35rem; }
+.crumb { width: 30%; height: 6px; background: var(--block); }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chips span { border: 1px solid var(--border); background: var(--panel); padding: .15rem .45rem; }
+pre { background: #000; border: 1px solid var(--border); padding: .6rem; white-space: pre-wrap; font-size: .75rem; }
+.library { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; text-align: left; }
+.library .full { grid-column: 1 / -1; }
+.c-btn.ghost { background: none; border: 2px solid var(--thd-orange); }
+.c-btn.off { background: var(--block); }
+.alert-box { border-left: 4px solid var(--thd-orange); background: #333333; padding: .45rem; }
+.alert-box.quiet { border-color: #9A9A9A; }
+.steps { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .5rem; align-items: stretch; }
+.steps .node { display: flex; align-items: center; justify-content: center; }
+.steps > span { color: var(--thd-orange); align-self: center; }
+@media (max-width: 700px) {
+.s-grid, .d2d .two, .two.wide-left, .steps { grid-template-columns: 1fr; }
+.steps > span { justify-self: center; transform: rotate(90deg); }
+.auth > .two { grid-template-columns: 1fr; }
+.fork { width: 2px; border-width: 0 0 0 2px; top: 0; margin-bottom: .5rem; height: 20px; }
+.fork::before { display: none; }
+.kpis, .library { grid-template-columns: 1fr 1fr; }
+.devices { gap: .5rem; }
+.devices .cols { height: 40px; gap: 2px; }
+.desktop .r-body { grid-template-columns: 1fr; }
+}
+.stages { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--thd-orange); border: 2px solid var(--thd-orange); margin: var(--space-2) 0 var(--space-4); }
+.stages li { background: var(--panel); padding: var(--space-3); }
+.stages b { display: block; font-size: var(--text-project); line-height: 1; color: var(--thd-orange); }
+.stages h3 { color: var(--text); margin: var(--space-2) 0 var(--space-1); }
+.stages p, .block p, .block .bullets { font-size: var(--text-caption); }
+.stages p:last-child { margin-bottom: 0; }
+.blocks { display: grid; gap: var(--space-2); margin: var(--space-2) 0 var(--space-3); }
+.two-up { grid-template-columns: 1fr 1fr; }
+.three-up { grid-template-columns: repeat(3, 1fr); }
+.block { background: var(--panel); border-top: 4px solid var(--thd-orange); padding: var(--space-2); }
+.block h3 { margin: 0 0 var(--space-1); }
+.block :is(h3,h4) { color: var(--thd-orange); margin-bottom: var(--space-1); }
+.block > :last-child { margin-bottom: 0; }
+.note { font-size: var(--text-caption); color: #BDBDBD; }
+@media (max-width: 700px) {
+.stages, .two-up, .three-up { grid-template-columns: 1fr; }
+}
+.pf-main h3 { color: var(--text); }
+.pf-main .block h3, .pf-main .block h4 { color: var(--thd-orange); }
+.pf-main p.arc { margin-bottom: 8px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
+.pf-main p.principle { border-left: 4px solid var(--thd-orange); padding-left: 16px; font-weight: 700; }
+.principle span { display: block; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--thd-orange); }
+.pf-main > section > .primary-discovery { max-width: 100%; margin: 48px 0; padding: 40px 32px; border: 3px solid var(--thd-orange); border-radius: 4px; background: #120c08; }
+.pf-main .primary-discovery h3 { margin: 0 0 16px; font-size: 32px; line-height: 1.25; }
+.pf-main .primary-discovery p.rank { display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 4px; background: var(--thd-orange); color: var(--ink); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.pf-main .primary-discovery h4 { margin: 24px 0 12px; }
+.pf-main .primary-discovery .block h4 { margin: 0 0 8px; color: var(--thd-orange); }
+.pf-main #retain h3 { margin-top: 48px; }
+.pf-main .objectives h3 { margin: 12px 0 8px; font-size: 20px; }
+@media (max-width: 700px) { .pf-main > section > .primary-discovery { padding: 24px 12px; } .pf-main .primary-discovery h3 { font-size: 24px; } }
+.model-link { font-weight: 700; text-decoration: underline; text-decoration-color: var(--thd-orange); text-underline-offset: 5px; }
+.criteria li { margin-bottom: 8px; }
+.model .diagram { padding: 24px; }
+.pf-main .model p.stage-name { max-width: none; margin: 0 0 12px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--thd-orange); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
+.dbox { background: #1d1d1d; border: 1px solid #555; border-radius: 4px; padding: 16px; }
+.pf-main .dbox h4 { margin: 0 0 8px; }
+.pf-main .dbox p { margin: 0; font-size: 14px; line-height: 1.5; }
+.dbox.retain { border-style: dashed; }
+.dbox.restructure { border-color: var(--thd-orange); border-width: 2px; }
+.dbox.improve { border-color: #fff; border-width: 2px; }
+.pf-main .dbox p.leads { display: none; }
+.wires { display: block; width: 100%; height: 80px; margin-bottom: 12px; }
+.wires path { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.disposition-key .frame { border: 3px solid var(--thd-orange); border-radius: 4px; background: var(--panel); padding: 12px 20px; }
+.pf-main .disposition { font-size: 16px; margin: 0; }
+@media (max-width: 700px) { .trio { grid-template-columns: 1fr; } .wires { display: none; } .trio + .stage-name, .model .trio { margin-bottom: 20px; } .pf-main .dbox p.leads { display: block; margin-top: 8px; font-weight: 700; color: var(--thd-orange); } }
+.pf-main p.evidence-label { margin-bottom: 8px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
+.pf-main > section > figure.ecosystem { max-width: 620px; margin: 32px 0; }
+.relation { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 24px 0; }
+.relation li { position: relative; display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 8px; text-align: center; font-size: 14px; font-weight: 700; background: var(--panel); border: 1px solid var(--border); border-top: 4px solid var(--thd-orange); border-radius: 4px; }
+.relation li + li::before { content: "→"; position: absolute; left: -21px; top: 50%; transform: translateY(-50%); color: var(--thd-orange); }
+.pf-main > section > .architecture { max-width: 100%; border: 3px solid var(--thd-orange); border-radius: 4px; padding: 16px 24px; background: #120c08; }
+.architecture figure { margin: 0; }
+.theme { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+.pf-main .theme h3 { margin: 0 0 8px; font-size: 20px; }
+.theme p { font-size: 16px; }
+.pair-small { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.pair-small > figure { margin: 16px 0 0; min-width: 0; font-size: 12px; }
+.single-small { max-width: 520px; }
+.pf-main .evidence > h3 { margin-top: 40px; }
+@media (max-width: 700px) { .relation, .pair-small { grid-template-columns: 1fr; } .relation li + li::before { content: "↓"; left: 50%; top: -22px; transform: none; } .pf-main > section > .architecture { padding: 8px; } .pair-small .s-grid, .pair-small .two.wide-left { grid-template-columns: 1fr; } }
+.pair-small .s-grid { grid-template-columns: 1fr 1fr; }
+.pair-small .s-grid > .zone:last-child { grid-column: 1 / -1; }
+.pair-small .two.wide-left { grid-template-columns: 1fr; }
+.pair-small .kpis { grid-template-columns: 1fr 1fr; }
+.pf-main .lead-primary h4 { margin: 0 0 16px; font-size: 24px; line-height: 1.3; }
+.pf-main .lead-primary { margin: 16px 0 16px; }
+#leadership .block h4 { margin-bottom: 12px; }
+.xprod .diagram { padding: 24px; }
+.pf-main .xprod p.layer-name { max-width: none; margin: 0 0 12px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--thd-orange); }
+.xprod .shared { border: 2px solid var(--thd-orange); border-radius: 4px; padding: 16px; }
+.xprod ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.xprod li { background: #262626; border: 1px solid #555; border-radius: 4px; padding: 8px; }
+.drops { display: grid; grid-template-columns: 1fr 1fr; padding: 8px 0; color: var(--thd-orange); font-size: 24px; line-height: 1; }
+.branches2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.branch2 { border: 1px solid #555; border-radius: 4px; padding: 16px; }
+.branch2 strong { display: block; margin-bottom: 12px; }
+.branch2 ul { grid-template-columns: 1fr; }
+.outcome { background: #fff; color: var(--ink); border-radius: 4px; padding: 16px; font-weight: 700; }
+.pf-main h4.support-title { margin: 48px 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--soft); }
+.support { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; align-items: start; padding-top: 16px; border-top: 1px solid var(--border); }
+.support figure { margin: 0; min-width: 0; font-size: 12px; }
+.support .diagram, .support .chain { font-size: 12px; margin: 0; }
+.support .library { grid-template-columns: 1fr 1fr; padding: 8px; }
+.support .steps { grid-template-columns: 1fr; }
+.support .steps > span { justify-self: center; transform: rotate(90deg); }
+@media (max-width: 700px) { .support, .xprod ul { grid-template-columns: 1fr; } .xprod .branches2 { gap: 8px; } .xprod .diagram { padding: 12px; } }
+.scope-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 12px; }
+.scope-two li { background: var(--panel); border: 1px solid var(--border); border-top: 4px solid var(--thd-orange); border-radius: 4px; padding: 24px; font-weight: 700; }
+.scope-two b { display: block; font-size: 64px; line-height: 1; margin-bottom: 8px; color: var(--thd-orange); }
+.evidence-metric { display: flex; align-items: center; gap: 24px; margin: 16px 0 12px; padding: 24px; border: 3px solid var(--thd-orange); border-radius: 4px; }
+.evidence-metric b { flex: none; font-size: 48px; line-height: 1; color: var(--thd-orange); }
+.evidence-metric span { font-weight: 700; }
+.pf-main p.note { font-size: 14px; }
+@media (max-width: 700px) { .scope-two { grid-template-columns: 1fr; } .evidence-metric { flex-direction: column; align-items: flex-start; gap: 12px; } }
+}
+</style>
+</head>
+<body>
+<header class="pf-header"><div class="pf-frame pf-header-row">
+<a class="pf-brand" href="/thehomedepot">Alexander Sun</a>
+<button class="pf-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="pf-menu"><span></span></button>
+<nav class="pf-primary" id="pf-menu" aria-label="Primary"><a href="/thehomedepot#work" aria-current="true">Work</a><a href="/thehomedepot#about">About</a><a href="/thehomedepot#contact">Contact</a></nav>
+</div></header>
+<div class="pf-frame">
+<div class="pf-hero"><div><h1>Modernizing an Enterprise Workforce Development Platform</h1><p class="pf-headline">Turning an undefined modernization mandate into an actionable, sequenced product strategy.</p><p class="pf-description">Modernizing a complex enterprise workforce development platform while continuing to deliver new business capabilities.</p></div>
+<div class="pf-meta"><dl><dt>Role:</dt><dd>UX Manager</dd><dt>Platform:</dt><dd>Monster Works — Monster Government Solutions</dd><dt>Cross-Functional Partners:</dt><dd>Product Owners, Engineering, Program Management, Sales and Client Relations</dd><dt>Scope &amp; Impact:</dt><dd>Enterprise modernization across six initiatives, encompassing product experiences, operational workflows, information architecture, data visualization, account management and shared UX foundations.</dd></dl></div>
+<p class="pf-note">Working draft. Diagrams and interface concepts are illustrative and pending validation. Decision criteria describe a strategic framework, not a documented historical scoring model.</p></div>
+</div>
+<main class="pf-frame pf-main">
+<section id="summary">
+<h2>Executive Summary</h2>
+
+<p>The organization recognized the need to modernize its enterprise workforce development platform, but modernization itself had not been clearly defined.</p>
+<p>The platform supported complex workflows, multiple user populations and evolving business requirements. New capabilities were being introduced while existing experience limitations continued to affect the broader product.</p>
+<p>As UX Manager, I began by auditing the platform to identify its most significant opportunities for improvement, particularly where existing experience limitations intersected with new feature requirements.</p>
+<p>Rather than treating modernization as a single redesign initiative, I approached it as an ongoing product strategy.</p>
+<p>Some improvements required dedicated initiatives. Others could be incorporated into existing feature development.</p>
+<p>The objective was to improve the platform systematically without unnecessarily disrupting ongoing delivery or replacing functionality that continued to serve users effectively.</p>
+</section>
+<section id="challenge"><h2>From Modernization Mandate to Product Strategy</h2>
+<p>Stakeholders recognized that the platform needed modernization, but modernization itself had not been sufficiently defined.</p>
+<p>I conducted an audit of the existing platform to identify the most significant opportunities for improvement, particularly in relation to new capabilities being introduced through ongoing product development.</p>
+<p>The challenge was not simply determining what needed to change, but determining how modernization could become part of the platform's continued evolution.</p>
+</section>
+<section id="discoveries"><h2>Three Strategic Discoveries</h2>
+<h3>01 — Defining What Modernization Means</h3>
+<p>Translate a broadly defined modernization objective into actionable areas of improvement, connecting existing platform limitations with emerging product requirements.</p>
+<p class="principle"><span>Strategic principle:</span> Establish the purpose of modernization before determining its scope.</p>
+<div class="primary-discovery" id="paths"><p class="rank">Primary strategic discovery</p>
+<h3>02 — Modernizing Without Interrupting Product Delivery</h3>
+<p>Modernization was not a single, isolated initiative. Some improvements required dedicated efforts because of their scope and cross-platform dependencies. Others could be introduced organically through ongoing feature development.</p>
+<p class="principle"><span>Strategic principle:</span> Modernization and product delivery should reinforce one another rather than compete for resources unnecessarily.</p>
+<p><a class="model-link" href="#investment">See the connected decision model ↓</a></p>
+</div>
+<div id="retain"><h3>03 — Preserving Established Value</h3>
+<p>Modernization does not require replacing every existing interaction or capability. Established functionality should be evaluated against the value of changing it, the needs of existing users and the implications for ongoing delivery.</p>
+<p class="principle"><span>Strategic principle:</span> Modernize where change creates meaningful value, not simply where change is possible.</p>
+
+</div>
+</section>
+<section id="investment"><h2>Modernization as an Investment Decision</h2>
+<p>Modernization requires two distinct decisions: determining what warrants change and determining how that change should be delivered alongside existing product commitments.</p>
+<h3>Investment Criteria</h3>
+<ul class="bullets criteria"><li><strong>Cross-Product Leverage:</strong> Does the improvement benefit multiple workflows, capabilities or products?</li><li><strong>Business &amp; Operational Value:</strong> Does the improvement address meaningful business or user needs?</li><li><strong>Structural Dependencies:</strong> Can the problem be resolved locally, or does it require changes to shared foundations?</li><li><strong>Cost of Change:</strong> What are the implications for engineering effort, existing users and ongoing delivery?</li><li><strong>Sequencing Value:</strong> Does the improvement enable future capabilities, or can it be introduced alongside planned feature development?</li></ul>
+<h3>Two-Stage Decision Framework</h3>
+<figure class="model" aria-label="Retain leads to Preserve. Improve and Restructure each lead to either Incremental or Dedicated, depending on scope and dependencies."><div class="diagram"><p class="stage-name">Stage 1 — Determine What Warrants Change</p><div class="trio"><div class="dbox retain"><h4>Retain</h4><p>Preserve established functionality where change offers insufficient additional value.</p><p class="leads">Leads to: Preserve</p></div><div class="dbox improve"><h4>Improve</h4><p>Address opportunities within existing structural boundaries.</p><p class="leads">Leads to: Incremental or Dedicated</p></div><div class="dbox restructure"><h4>Restructure</h4><p>Address underlying limitations that cannot be resolved through isolated improvements.</p><p class="leads">Leads to: Incremental or Dedicated</p></div></div><svg class="wires" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V80" stroke="#9A9A9A"/><path d="M140 0 C140 40 140 40 140 80 M140 0 C140 45 235 35 235 80" stroke="#FFFFFF"/><path d="M260 0 C260 40 260 40 260 80 M260 0 C260 45 165 35 165 80" stroke="#F96302"/></svg><p class="stage-name">Stage 2 — Determine How to Deliver Change</p><div class="trio"><div class="dbox retain"><h4>Preserve</h4><p>No modernization investment required.</p></div><div class="dbox path"><h4>Incremental</h4><p>Incorporate improvements into ongoing feature development.</p></div><div class="dbox path"><h4>Dedicated</h4><p>Establish a focused modernization initiative where scope or dependencies require broader coordination.</p></div></div></div><figcaption>Improve and Restructure connect to either delivery path, depending on scope and dependencies.</figcaption></figure>
+<h3>Modernization Disposition &amp; Delivery Matrix</h3>
+<figure class="disposition-key"><div class="frame"><table class="disposition"><thead><tr><th scope="col">Opportunity</th><th scope="col">Disposition</th><th scope="col">Strategic rationale</th><th scope="col">Delivery path</th></tr></thead><tbody><tr><th scope="row">Core navigation and information architecture</th><td data-h="Disposition"><strong>Restructure</strong></td><td data-h="Strategic rationale">Address structural limitations spanning multiple capabilities</td><td data-h="Delivery path"><strong>Dedicated</strong></td></tr><tr><th scope="row">Shared interaction patterns</th><td data-h="Disposition"><strong>Improve or Restructure</strong></td><td data-h="Strategic rationale">Extend consistency and reuse across product experiences</td><td data-h="Delivery path"><strong>Dedicated or Incremental</strong></td></tr><tr><th scope="row">Workflow improvements within active feature development</th><td data-h="Disposition"><strong>Improve</strong></td><td data-h="Strategic rationale">Capture additional value alongside planned product work</td><td data-h="Delivery path"><strong>Incremental</strong></td></tr><tr><th scope="row">Established functionality that continues to meet user needs</th><td data-h="Disposition"><strong>Retain</strong></td><td data-h="Strategic rationale">Preserve existing value and avoid unnecessary disruption</td><td data-h="Delivery path"><strong>Preserve</strong></td></tr></tbody></table></div><figcaption>A retrospective representation of the modernization approach, not an original historical prioritization document.</figcaption></figure>
+<h3>Strategic Trade-Off</h3>
+<p class="pf-takeaway">Treating every improvement as a dedicated initiative risks disrupting product delivery. Treating every improvement as incremental risks leaving structural problems unresolved.</p>
+</section>
+<section id="approach"><h2>Strategic Objectives</h2>
+<ol class="stages objectives"><li><b>01</b><h3>Define Direction</h3><p>Translate an ambiguous modernization mandate into actionable product priorities.</p></li><li><b>02</b><h3>Focus Investment</h3><p>Identify improvements that warrant dedicated modernization efforts.</p></li><li><b>03</b><h3>Maintain Momentum</h3><p>Integrate appropriate improvements into ongoing feature development.</p></li><li><b>04</b><h3>Preserve Value</h3><p>Retain established capabilities where change offers insufficient benefit.</p></li></ol>
+<blockquote class="pf-takeaway">Modernization is not a separate destination. It is a deliberate approach to how the product evolves.</blockquote></section>
+<section id="system" class="evidence"><p class="evidence-label">Strategic evidence</p><h2>01 — Understanding the Enterprise Ecosystem</h2>
+<p>Modernization begins with understanding the relationships between the people using the platform, the information they depend on, the capabilities supporting their work and the outcomes the platform enables.</p>
+<p>Evaluating these relationships provides a foundation for distinguishing localized experience improvements from broader structural opportunities.</p>
+<figure class="ecosystem"><div class="diagram system"><div class="grp who"><strong>Participants</strong><ul class="inputs"><li class="node">Job seekers</li><li class="node">Employers</li><li class="node">Workforce professionals</li><li class="node">Program administrators</li><li class="node">Government agencies</li></ul></div><div class="arrow" aria-hidden="true">↓</div><div class="grp data"><strong>Information Inputs</strong><ul class="inputs"><li class="node">Employment history</li><li class="node">Participant information</li><li class="node">Employer information</li><li class="node">Program eligibility</li><li class="node">Government requirements</li><li class="node">Workforce data</li></ul></div><div class="arrow" aria-hidden="true">↓</div><div class="grp core"><strong>Enterprise Capabilities</strong><ul class="inputs"><li class="node">Account management</li><li class="node">Workforce services</li><li class="node">Case management</li><li class="node">Program administration</li><li class="node">Search and discovery</li><li class="node">Reporting and analytics</li></ul></div><div class="arrow" aria-hidden="true">↓</div><div class="grp out"><strong>Service Outcomes</strong><ul class="inputs"><li class="node">Employment opportunities</li><li class="node">Workforce participation</li><li class="node">Program administration</li><li class="node">Regulatory reporting</li><li class="node">Operational insights</li></ul></div></div><figcaption>Conceptual diagram of the enterprise ecosystem.</figcaption></figure>
+</section>
+<section id="roles" class="evidence"><p class="evidence-label">Strategic evidence</p><h2>02 — Structuring Experiences Around User Responsibilities</h2>
+<p>Enterprise platforms must accommodate different responsibilities, information needs and workflows without creating unnecessarily fragmented product experiences.</p>
+<p>The objective is to establish shared experience foundations while allowing individual experiences to reflect the distinct needs of each user group.</p>
+<p class="principle"><span>Strategic principle:</span> Standardize where needs converge. Differentiate where responsibilities diverge.</p>
+<ol class="relation"><li>User responsibilities</li><li>Information access</li><li>Workflow requirements</li><li>Product architecture</li></ol>
+<div class="architecture"><figure class=""><div class="diagram auth"><div class="login"><div class="topbar"><i></i><i></i><i></i></div><strong>Platform Authentication</strong><span class="c-field"></span><span class="c-field"></span><span class="c-btn"></span></div><div class="arrow" aria-hidden="true">↓</div><div class="node orange narrow">Identity, Account Status &amp; Permissions</div><div class="fork" aria-hidden="true"></div><div class="two"><div class="wire"><div class="topbar"><i></i><i></i><i></i></div><strong>Workforce Professional Experience</strong><div class="widgets"><div class="widget"><span>Assigned participants</span><i class="bar" style="width:90%"></i><i class="bar" style="width:70%"></i></div><div class="widget"><span>Upcoming appointments</span><i class="bar" style="width:75%"></i><i class="bar" style="width:55%"></i></div><div class="widget"><span>Program activities</span><i class="bar" style="width:85%"></i><i class="bar" style="width:65%"></i></div><div class="widget"><span>Outstanding cases</span><i class="bar" style="width:70%"></i><i class="bar" style="width:50%"></i></div><div class="widget"><span>Service delivery information</span><i class="bar" style="width:95%"></i><i class="bar" style="width:75%"></i></div></div></div><div class="wire"><div class="topbar"><i></i><i></i><i></i></div><strong>Employer Experience</strong><div class="widgets"><div class="widget"><span>Active job postings</span><i class="bar" style="width:90%"></i><i class="bar" style="width:70%"></i></div><div class="widget"><span>Candidate activity</span><i class="bar" style="width:75%"></i><i class="bar" style="width:55%"></i></div><div class="widget"><span>Recruitment statistics</span><i class="bar" style="width:85%"></i><i class="bar" style="width:65%"></i></div><div class="widget"><span>Employer services</span><i class="bar" style="width:70%"></i><i class="bar" style="width:50%"></i></div><div class="widget"><span>Account information</span><i class="bar" style="width:95%"></i><i class="bar" style="width:75%"></i></div></div></div></div></div><figcaption>Illustrative concept: role-based authentication and workspaces.</figcaption></figure>
+</div>
+</section>
+<section id="examples" class="evidence"><p class="evidence-label">Strategic evidence</p><h2>03 — Extending Modernization Across Product Workflows</h2>
+<p>Modernization extends beyond individual features. Improvements to information architecture, interaction patterns and information presentation create opportunities to strengthen multiple product experiences.</p>
+<p>Where appropriate, these improvements can be introduced through ongoing feature development rather than requiring separate modernization initiatives.</p>
+<div class="theme"><h3>Information Architecture</h3><p>Organizing complex capabilities into coherent product experiences.</p><p>Navigation is one piece of evidence for this strategy: I treated it as a shared platform limitation rather than a single screen to optimize.</p><p>Changes to the organization of capabilities can affect how users discover functionality, understand relationships between features and navigate complex workflows.</p><p>My priority was improving access to functionality while accommodating the complexity of the enterprise domain.</p></div>
+<div class="theme"><h3>Information Discovery &amp; Decision Support</h3><p>Connecting search, filtering and information presentation to users' tasks.</p><div class="pair-small"><figure class=""><div class="diagram search"><div class="zone"><b class="pin">1</b><span class="zlabel">Search criteria</span><div class="c-row"><span class="c-field grow"></span><span class="c-field"></span><span class="c-btn"></span></div></div><div class="s-grid"><div class="zone"><b class="pin">2</b><span class="zlabel">Filters</span><div class="check"><i></i><i class="bar" style="width:80%"></i></div><div class="check"><i></i><i class="bar" style="width:60%"></i></div><div class="check"><i></i><i class="bar" style="width:70%"></i></div><div class="check"><i></i><i class="bar" style="width:50%"></i></div></div><div class="zone"><b class="pin">3</b><span class="zlabel">Result prioritization</span><div class="hit top"><i class="bar" style="width:60%"></i><i class="bar" style="width:90%"></i><i class="bar" style="width:45%"></i></div><div class="hit"><i class="bar" style="width:60%"></i><i class="bar" style="width:90%"></i><i class="bar" style="width:45%"></i></div><div class="hit"><i class="bar" style="width:60%"></i><i class="bar" style="width:90%"></i><i class="bar" style="width:45%"></i></div></div><div class="zone"><b class="pin">4</b><span class="zlabel">Contextual information</span><i class="bar" style="width:90%"></i><i class="bar" style="width:70%"></i><i class="bar" style="width:80%"></i><i class="bar" style="width:55%"></i><i class="bar" style="width:75%"></i><i class="bar" style="width:40%"></i></div></div></div><ol class="annot"><li><b class="pin">1</b><span>Criteria come first, so users state intent before scanning.</span></li><li><b class="pin">2</b><span>Visible filters reduce what users need to remember.</span></li><li><b class="pin">3</b><span>Emphasizing the strongest match shortens scanning.</span></li><li><b class="pin">4</b><span>Details beside results avoid switching pages.</span></li></ol><figcaption>Illustrative concept: advanced search.</figcaption></figure>
+<figure class=""><div class="diagram dashboard"><div class="kpis"><div class="panel kpi"><i class="bar" style="width:70%"></i><b></b><i class="bar" style="width:40%"></i></div><div class="panel kpi"><i class="bar" style="width:55%"></i><b></b><i class="bar" style="width:40%"></i></div><div class="panel kpi"><i class="bar" style="width:80%"></i><b></b><i class="bar" style="width:40%"></i></div><div class="panel kpi"><i class="bar" style="width:60%"></i><b></b><i class="bar" style="width:40%"></i></div></div><div class="two wide-left"><div class="panel"><strong>Workforce activity</strong><div class="cols" aria-hidden="true"><i style="height:40%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:78%"></i><i style="height:58%"></i><i style="height:70%"></i><i style="height:88%"></i><i style="height:66%"></i></div></div><div class="panel"><strong>Program participation trends</strong><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,48 30,40 60,43 90,28 120,31 150,18 200,14" fill="none" stroke="#F96302" stroke-width="2" vector-effect="non-scaling-stroke"/><polyline points="0,52 30,50 60,40 90,44 120,36 150,38 200,28" fill="none" stroke="#9A9A9A" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div></div><div class="two wide-left"><div class="panel"><strong>Operational activity</strong><div class="grid-table"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="panel"><strong>Outstanding actions</strong><div class="check"><i></i><i class="bar" style="width:80%"></i></div><div class="check"><i></i><i class="bar" style="width:60%"></i></div><div class="check"><i></i><i class="bar" style="width:70%"></i></div><div class="check"><i></i><i class="bar" style="width:55%"></i></div></div></div></div><figcaption>Illustrative concept: dashboard.</figcaption></figure>
+</div></div>
+<div class="theme"><h3>Experience Continuity</h3><p>Maintaining coherent interaction patterns across workflows and device contexts.</p><div class="single-small"><figure class=""><div class="diagram devices"><div class="device desktop"><div class="screen"><div class="topbar"><i></i><i></i><i></i></div><div class="r-kpis"><i></i><i></i><i></i></div><div class="r-body"><div class="cols" aria-hidden="true"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:65%"></i></div><div class="r-list"><i class="bar" style="width:90%"></i><i class="bar" style="width:70%"></i><i class="bar" style="width:80%"></i><i class="bar" style="width:60%"></i></div></div></div><span>Desktop</span></div><div class="device tablet"><div class="screen"><div class="topbar"><i></i><i></i><i></i></div><div class="r-kpis"><i></i><i></i><i></i></div><div class="r-body"><div class="cols" aria-hidden="true"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:65%"></i></div><div class="r-list"><i class="bar" style="width:90%"></i><i class="bar" style="width:70%"></i><i class="bar" style="width:80%"></i><i class="bar" style="width:60%"></i></div></div></div><span>Tablet</span></div><div class="device mobile"><div class="screen"><div class="topbar"><i></i><i></i><i></i></div><div class="r-kpis"><i></i><i></i><i></i></div><div class="r-body"><div class="cols" aria-hidden="true"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:65%"></i></div><div class="r-list"><i class="bar" style="width:90%"></i><i class="bar" style="width:70%"></i><i class="bar" style="width:80%"></i><i class="bar" style="width:60%"></i></div></div></div><span>Mobile</span></div></div><figcaption>Illustrative concept: responsive layouts.</figcaption></figure>
+</div></div>
+</section>
+<section id="foundations"><h2>Systems Design &amp; Governance</h2>
+<h3>Extending Modernization Across Products</h3>
+<p>Modernization creates greater strategic value when improvements extend beyond the initiative that originally introduced them.</p>
+<p>Across two enterprise products, the objective was to establish shared experience principles while preserving the flexibility required to accommodate different users, workflows and business requirements.</p>
+<h3>01 — Shared Foundations, Distinct Product Experiences</h3>
+<p>The objective was not to make two products identical. It was to establish common foundations where needs converged while allowing each product to respond to its specific requirements.</p>
+<figure class="xprod" aria-label="Shared experience foundations inform product-specific application in two enterprise products, producing two distinct product experiences."><div class="diagram"><div class="layer shared"><p class="layer-name">Shared Experience Foundations</p><ul><li>Information hierarchy</li><li>Interaction principles</li><li>Navigation patterns</li><li>Status and feedback</li><li>Accessibility and quality expectations</li><li>Reusable components</li></ul></div><div class="drops" aria-hidden="true"><span>↓</span><span>↓</span></div><p class="layer-name">Product-Specific Application</p><div class="branches2"><div class="branch2"><strong>Enterprise Product 1</strong><ul><li>User responsibilities</li><li>Domain requirements</li><li>Product capabilities</li><li>Workflow requirements</li></ul></div><div class="branch2"><strong>Enterprise Product 2</strong><ul><li>User responsibilities</li><li>Domain requirements</li><li>Product capabilities</li><li>Workflow requirements</li></ul></div></div><div class="drops" aria-hidden="true"><span>↓</span><span>↓</span></div><p class="layer-name">Product Experiences</p><div class="branches2"><div class="outcome">Distinct experience for Enterprise Product 1</div><div class="outcome">Distinct experience for Enterprise Product 2</div></div></div><figcaption>Conceptual representation of shared experience foundations and product-specific application.</figcaption></figure>
+<p class="principle"><span>Strategic principle:</span> Standardize the foundations, not necessarily the experience.</p>
+<h3>02 — Connecting Design Strategy to Engineering</h3>
+<p>Shared principles become actionable when translated into clear interaction patterns, component specifications and implementation requirements.</p>
+<p>Connecting design intent with engineering implementation establishes a foundation for consistent execution without requiring every product decision to be resolved independently.</p>
+<figure class=""><div class="diagram d2d"><div class="example"><strong class="ex-title">Enterprise file upload</strong><div class="two"><div class="side spec-side"><span class="tag-label">Design specification</span><small class="sub">Component anatomy</small><div class="c-drop"><span class="c-btn"></span></div><ol class="parts"><li><b class="pin">1</b>Drop zone</li><li><b class="pin">2</b>Upload button</li></ol><small class="sub">States</small><div class="state"><small>Default</small><div class="c-drop"><span class="c-btn"></span></div></div><div class="state"><small>Uploading</small><div class="meters"><span><i style="width:65%"></i></span></div></div><div class="state"><small>Error</small><div class="err"><i class="bar" style="width:70%"></i></div></div></div><div class="side"><span class="tag-label">Implementation</span><small class="sub">Component</small><div class="c-drop"><span class="c-btn"></span></div><small class="sub">Configuration options</small><div class="chips"><span>File types</span><span>Size limit</span><span>Multiple files</span></div><pre><code>&lt;FileUpload
+  accept={fileTypes}
+  maxSize={sizeLimit}
+  multiple
+/&gt;</code></pre></div></div></div><div class="example"><strong class="ex-title">Standardized page header</strong><div class="two"><div class="side spec-side"><span class="tag-label">Design specification</span><small class="sub">Component anatomy</small><div class="ph"><span class="crumb"></span><div class="c-row head"><span class="c-title"></span><span class="c-btn"></span></div></div><ol class="parts"><li><b class="pin">1</b>Breadcrumb</li><li><b class="pin">2</b>Page title</li><li><b class="pin">3</b>Primary action</li></ol><small class="sub">States</small><div class="state"><small>Default</small><div class="ph"><span class="crumb"></span><div class="c-row head"><span class="c-title"></span><span class="c-btn"></span></div></div></div><div class="state"><small>Compact</small><div class="ph"><div class="c-row head"><span class="c-title"></span><span class="c-btn"></span></div></div></div></div><div class="side"><span class="tag-label">Implementation</span><small class="sub">Component</small><div class="ph"><span class="crumb"></span><div class="c-row head"><span class="c-title"></span><span class="c-btn"></span></div></div><small class="sub">Configuration options</small><div class="chips"><span>Breadcrumb</span><span>Primary action</span><span>Compact</span></div><pre><code>&lt;PageHeader
+  title={title}
+  breadcrumb={trail}
+  action={primary}
+/&gt;</code></pre></div></div></div></div><figcaption>Illustrative design specifications and implementation examples, not verified shared components.</figcaption></figure>
+<h3>03 — Governance Through Shared Principles</h3>
+<p>Effective governance should support product delivery rather than introduce unnecessary approval processes.</p>
+<p>These are strategic governance principles, not a formal governance program.</p>
+<div class="blocks three-up"><div class="block"><h4>Reuse Established Patterns</h4><p>Apply existing principles and components where they address the requirements.</p></div><div class="block"><h4>Adapt Where Necessary</h4><p>Accommodate product-specific needs without compromising the underlying experience principles.</p></div><div class="block"><h4>Align on Structural Changes</h4><p>Bring UX, Product and Engineering together when decisions affect shared foundations or multiple product experiences.</p></div></div>
+<h3>04 — Creating Cumulative Value</h3>
+<div class="blocks three-up"><div class="block"><h4>Dedicated Modernization</h4><p>Establish or strengthen shared foundations when the scope and dependencies warrant focused investment.</p></div><div class="block"><h4>Incremental Modernization</h4><p>Apply and extend those foundations through ongoing feature development.</p></div><div class="block"><h4>Cross-Product Application</h4><p>Carry relevant principles and patterns into additional workflows and product experiences.</p></div></div>
+<p>The strategic opportunity is to make modernization cumulative, allowing individual improvements to contribute to the platform's continued evolution rather than remaining isolated within individual features.</p>
+<p><a class="model-link" href="#investment">See the modernization delivery framework ↑</a></p>
+<h3>Strategic Value</h3>
+<p>Intended benefits, not measured outcomes.</p>
+<div class="blocks three-up"><div class="block"><h4>Delivery Efficiency</h4><p>Reduce repeated problem-solving across common product requirements.</p></div><div class="block"><h4>Experience Coherence</h4><p>Maintain consistent interaction principles as products evolve.</p></div><div class="block"><h4>Product Flexibility</h4><p>Accommodate distinct business and user requirements without unnecessary fragmentation.</p></div></div>
+<h4 class="support-title">Supporting material: components, quality and measurement</h4>
+<div class="support"><figure class=""><div class="diagram library"><div class="panel "><strong>Form controls</strong><div class="c-row"><span class="c-field grow"></span><span class="c-check"></span><span class="c-radio"></span></div></div><div class="panel "><strong>Data tables</strong><div class="c-table"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div><div class="panel "><strong>Alerts</strong><div class="alert-box"><i class="bar" style="width:75%"></i></div><div class="alert-box quiet"><i class="bar" style="width:60%"></i></div></div><div class="panel "><strong>Buttons</strong><div class="c-row"><span class="c-btn"></span><span class="c-btn ghost"></span><span class="c-btn off"></span></div></div><div class="panel "><strong>File uploads</strong><div class="c-drop"><span class="c-btn"></span></div></div><div class="panel "><strong>Search controls</strong><div class="c-row"><span class="c-field grow"></span><span class="c-btn"></span></div></div><div class="panel full"><strong>Page headers</strong><div class="ph"><span class="crumb"></span><div class="c-row head"><span class="c-title"></span><span class="c-btn"></span></div></div></div></div><figcaption>Illustrative component library.</figcaption></figure><figure class=""><div class="diagram steps"><div class="node">Design standards</div><span aria-hidden="true">→</span><div class="node">Development requirements</div><span aria-hidden="true">→</span><div class="node orange">Quality validation</div></div><figcaption>Conceptual quality framework.</figcaption></figure><figure class=""><ol class="chain"><li class="node">Customer &amp; Business Problems</li><li class="node">Strategic Objectives</li><li class="node">Product Initiatives</li><li class="node">Success Criteria</li><li class="node orange">Measurement &amp; Evaluation</li></ol><figcaption>Conceptual measurement framework.</figcaption></figure></div>
+<p class="pf-takeaway">The value of a shared system is not how much it standardizes, but how effectively it enables products to evolve.</p>
+</section>
+<section id="leadership"><h2>Cross-Functional Product Leadership</h2>
+<h3>Shaping Product Direction Beyond Design Execution</h3>
+<p>My role extended beyond leading UX execution. It involved challenging requirements, identifying broader opportunities for improvement and connecting individual product decisions to the platform's continued evolution.</p>
+<h3>Three Leadership Contributions</h3>
+<div class="primary-discovery lead-primary"><p class="rank">Primary contribution</p>
+<h4>01 — Challenging Requirements</h4>
+<p>I approached product requirements as a starting point for understanding the underlying business and user needs rather than as predetermined solutions.</p>
+<p>This created opportunities to evaluate whether the requested capability addressed the underlying problem, whether alternative approaches could provide greater value and whether the solution could benefit other areas of the platform.</p>
+</div>
+<div class="blocks two-up"><div class="block"><h4>02 — Balancing Competing Priorities</h4><p>Modernizing an active enterprise platform required balancing new business requirements with established user workflows, existing product capabilities and ongoing delivery commitments.</p>
+<p>The objective was to accommodate evolving business needs without introducing unnecessary complexity or compromising the value of existing functionality.</p>
+</div><div class="block"><h4>03 — Adapting Cross-Functional Collaboration</h4><p>The collaboration model varied according to the initiative.</p>
+<p>For some initiatives, UX established an initial direction independently. For others, direction was developed collaboratively with Product Owners. Engineering became involved as solutions evolved, helping connect experience objectives with implementation considerations.</p>
+<p>Rather than imposing a uniform process, the approach reflected the nature of the problem and the decisions required.</p>
+</div></div>
+<h3>Cross-Functional Decision Framework</h3>
+<figure><table><thead><tr><th scope="col">Decision area</th><th scope="col">UX contribution</th><th scope="col">Cross-functional considerations</th></tr></thead><tbody><tr><th scope="row">Problem definition</th><td data-h="UX contribution">Challenge assumptions and identify underlying needs</td><td data-h="Cross-functional considerations">Business objectives and product requirements</td></tr><tr><th scope="row">Solution direction</th><td data-h="UX contribution">Develop alternatives and evaluate experience implications</td><td data-h="Cross-functional considerations">Product priorities and existing customer needs</td></tr><tr><th scope="row">Modernization scope</th><td data-h="UX contribution">Identify localized versus structural opportunities</td><td data-h="Cross-functional considerations">Platform dependencies and investment considerations</td></tr><tr><th scope="row">Delivery approach</th><td data-h="UX contribution">Connect experience objectives with practical implementation</td><td data-h="Cross-functional considerations">Engineering feasibility and delivery commitments</td></tr></tbody></table><figcaption>Cross-functional decision considerations across modernization and ongoing product development. A retrospective representation, not an original project artifact.</figcaption></figure>
+<p class="pf-takeaway">Strategic UX leadership is not simply about improving how a requirement is implemented. It is about helping determine whether it is the right requirement in the first place.</p>
+</section>
+<section id="impact"><h2>Impact</h2>
+<h3>Establishing a Direction for Sustainable Product Evolution</h3>
+<p>The modernization effort translated a broadly defined objective into actionable product improvements, balancing dedicated structural initiatives with incremental improvements introduced through ongoing feature development.</p>
+<h3>Scope of Contribution</h3>
+<ul class="scope-two"><li><b>6</b><span>Modernization initiatives</span></li><li><b>2</b><span>Enterprise products</span></li></ul>
+<p class="note">These represent the breadth of the work, not measured business outcomes.</p>
+<h3>Strategic Contributions</h3>
+<div class="blocks three-up"><div class="block"><h4>Defined Modernization Direction</h4><p>Translated a broadly defined modernization objective into actionable areas of improvement through a platform audit and evaluation of emerging product requirements.</p></div><div class="block"><h4>Balanced Modernization With Product Delivery</h4><p>Distinguished improvements requiring dedicated modernization efforts from opportunities that could be addressed through ongoing feature development.</p></div><div class="block"><h4>Extended Value Across Products</h4><p>Applied shared experience principles across two enterprise products while accommodating their distinct requirements.</p></div></div>
+<h3>Connecting Strategy to Product Value</h3>
+<figure><table><thead><tr><th scope="col">Strategic contribution</th><th scope="col">Product-level application</th><th scope="col">Intended business value</th></tr></thead><tbody><tr><th scope="row">Structural modernization</th><td data-h="Product-level application">Navigation and information architecture</td><td data-h="Intended business value">More efficient access to product capabilities</td></tr><tr><th scope="row">Incremental modernization</th><td data-h="Product-level application">Improvements introduced through ongoing feature development</td><td data-h="Intended business value">Continued product evolution alongside business commitments</td></tr><tr><th scope="row">Selective modernization</th><td data-h="Product-level application">Preservation of established functionality</td><td data-h="Intended business value">Reduced unnecessary disruption and investment</td></tr><tr><th scope="row">Shared experience foundations</th><td data-h="Product-level application">Application of common principles across products</td><td data-h="Intended business value">Greater consistency and reduced duplication</td></tr></tbody></table><figcaption>The final column describes intended business value, not measured outcomes.</figcaption></figure>
+<h3>Evidence of Product Improvement</h3>
+<div class="evidence-metric"><b>9 → 3</b><span>Clicks to reach certain pages through the redesigned navigation, in the best case.</span></div>
+<p class="note">An outcome of an individual navigation initiative, not a measure of the overall modernization strategy.</p>
+</section>
+<section id="contributions"><h2>Individual Leadership</h2>
+<div class="blocks three-up"><div class="block"><h4>Establishing Strategic Direction</h4><p>I identified modernization opportunities and helped translate an ambiguous objective into actionable product priorities.</p></div><div class="block"><h4>Influencing Product Decisions</h4><p>I challenged requirements and evaluated alternative approaches, considering new business needs alongside existing functionality and platform requirements.</p></div><div class="block"><h4>Connecting Individual Initiatives to Platform Evolution</h4><p>I approached modernization as an ongoing product responsibility, identifying opportunities for improvements to extend beyond individual features and product experiences.</p></div></div>
+</section>
+<section id="measures"><h2>Measuring Long-Term Business Value</h2>
+<p>Proposed measures for evaluating long-term modernization effectiveness, not verified historical results.</p>
+<div class="blocks three-up"><div class="block"><h4>Operational Effectiveness</h4><p>Workflow completion efficiency, error rates and support requirements.</p></div><div class="block"><h4>Delivery Effectiveness</h4><p>Implementation effort, repeated design and development work, and reuse across initiatives.</p></div><div class="block"><h4>Product Effectiveness</h4><p>Capability adoption, customer satisfaction and continued product usage.</p></div></div>
+</section>
+<section id="reflection"><h2>Strategic Reflection</h2>
+<p class="pf-takeaway">Sustainable modernization requires knowing what to change, what to preserve and how to make each improvement contribute to the continued evolution of the platform.</p>
+</section>
+</main>
+<div class="pf-frame">
+<a class="pf-next" href="/thehomedepot/capital-one-ai"><span class="pf-next-label">Next case study</span><span class="pf-next-title">Designing Human-Centered AI for the Enterprise →</span></a>
+<footer class="pf-footer"><a href="/thehomedepot#work">← Work</a><a href="#">Back to top ↑</a></footer>
+</div>
+</body>
+</html>
