@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alex Sun | Portfolio</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/thehomedepot/assets/css/portfolio.css">
+<script src="/thehomedepot/assets/js/portfolio.js" defer></script>
+<style>
+@layer page {
+.eyebrow { font-size: var(--text-caption); line-height: var(--leading-eyebrow); letter-spacing: var(--tracking-eyebrow); font-weight: 700; text-transform: uppercase; color: var(--thd-orange); }
+.metric-figure { display: block; font-size: 48px; line-height: 1.15; font-weight: 600; color: var(--thd-orange); }
+.metric-label { display: block; max-width: 24ch; margin-top: var(--space-2); font-size: var(--text-lead); line-height: var(--leading-lead); font-weight: 600; color: var(--text); }
+html, body { height: auto; }
+html { scroll-behavior: smooth; }
+body { color: var(--text-secondary); }
+h1, h2, h3, :is(h3,h4), :is(h4,h5), h6 { color: var(--text); font-weight: var(--weight-semibold); line-height: var(--leading-lead); }
+h2 { font-size: var(--heading); line-height: var(--leading-project); letter-spacing: var(--tracking-project); }
+:is(h3,h4), :is(h4,h5) { font-size: var(--text-lead); }
+h6 { font-size: var(--text-body); }
+strong { color: var(--text); font-weight: var(--weight-semibold); }
+img, svg { display: block; }
+section[id], footer[id] { scroll-margin-top: 75px; }
+.container { width: 100%; max-width: 1336px; margin: 0 auto; padding: 0 20px; }
+.body-small { font-size: var(--text-caption); line-height: var(--leading-caption); }
+.button { display: inline-block; padding: var(--space-1) var(--space-3); border-radius: 999px; background: var(--thd-orange); color: var(--ink); font-size: var(--text-caption); font-weight: var(--weight-semibold); line-height: var(--leading-body); white-space: nowrap; transition: background-color var(--motion-duration); }
+.button:hover { background: var(--thd-orange-hover); }
+.section { position: relative; padding: var(--space-7) 0; background: var(--bg); }
+.section.tinted { background: var(--panel-soft); }
+.band { position: absolute; top: 0; bottom: 0; left: 0; width: calc(50% - 314px); background: var(--panel-soft); }
+.tinted .band, .footer .band { background: var(--thd-panel); }
+.wrap { position: relative; display: grid; grid-template-columns: .5fr 1.5fr; }
+.left { position: relative; z-index: 1; display: flex; flex-direction: column; row-gap: var(--space-3); padding-right: 40px; min-width: 0; }
+.right { padding-left: 72px; min-width: 0; }
+.section-title { display: flex; flex-direction: column; align-items: flex-start; row-gap: var(--space-1); }
+.sticky { position: sticky; top: 12%; align-self: start; }
+.hero { padding: var(--space-6) 0 0; }
+.hero-intro { display: grid; grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); column-gap: var(--space-5); align-items: start; }
+.hero-top { display: flex; flex-direction: column; align-items: flex-start; row-gap: var(--space-2); }
+.hero-role { color: var(--thd-orange); font-size: var(--text-lead); line-height: var(--leading-lead); font-weight: 600; }
+.hero-lede { max-width: 30ch; margin-top: var(--space-2); color: var(--text); font-size: 24px; line-height: 1.45; }
+.experience { display: flex; flex-direction: column; row-gap: var(--space-3); }
+.hero-block { border-bottom: 1px solid var(--rule-strong); padding-bottom: var(--space-3); }
+.employers { display: flex; flex-direction: column; row-gap: var(--space-1); }
+.employers-title { color: var(--text); font-weight: 600; }
+.logos { display: flex; column-gap: 12px; margin: var(--space-1) 0 0; padding: 0; list-style: none; }
+.logo { display: flex; flex: 0 0 32px; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--pf-border); border-radius: 50%; background: var(--pf-panel); overflow: hidden; }
+.logo img { width: var(--icon-px, 16px); height: var(--icon-px, 16px); object-fit: contain; }
+.hero-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-4); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--rule-strong); }
+.hero-card { display: flex; flex-direction: column; row-gap: var(--space-1); }
+.stat-head { display: flex; align-items: center; column-gap: 12px; }
+.stat-head svg { width: 24px; height: 24px; }
+.stat-num { color: var(--thd-orange); font-size: 32px; line-height: 1.15; font-weight: 600; }
+.stat-label { color: var(--text); font-size: var(--text-body); font-weight: 600; }
+.about-top { display: flex; flex-direction: column; row-gap: var(--space-2); margin-bottom: var(--space-4); }
+.filters { display: flex; flex-direction: column; align-items: flex-start; row-gap: var(--space-2); }
+.filter { padding: 0; border: 0; background: none; color: var(--text-secondary); font: inherit; text-align: left; cursor: pointer; transition: color var(--motion-duration); }
+.filter:hover, .filter[aria-pressed="true"] { color: var(--thd-orange); }
+.filter[aria-pressed="true"] { font-weight: var(--weight-semibold); }
+.services { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) 40px; max-width: 890px; }
+.service { display: flex; flex-direction: column; align-items: flex-start; row-gap: var(--space-3); max-width: 425px; padding-bottom: var(--space-4); border-bottom: 1px solid var(--rule-strong); }
+.service svg { width: 70px; height: 70px; }
+.service h3 { margin-bottom: var(--space-1); font-size: var(--text-lead); }
+.project[hidden] { display: none; }
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) 40px; }
+.project { display: flex; flex-direction: column; row-gap: var(--space-2); width: 100%; padding-bottom: var(--space-2); border-bottom: 1px solid var(--rule-strong); }
+.cover { position: relative; width: 100%; aspect-ratio: 85 / 72; overflow: hidden; background: var(--thd-border); }
+.cover > svg.art { font-family: var(--font); }
+.cover > .art { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .4s ease; }
+.project:hover .art, .project:focus-visible .art { transform: scale(1.05); }
+.project-title { display: flex; flex-direction: column; row-gap: var(--space-1); }
+.project-title h6 { transition: color var(--motion-duration); }
+.project:hover h6 { color: var(--thd-orange); }
+.project-title div { font-size: var(--text-caption); line-height: var(--leading-caption); color: var(--text-muted); }
+.faq { border-bottom: 1px solid var(--rule-strong); }
+.question { display: flex; align-items: center; justify-content: space-between; column-gap: 10px; width: 100%; padding: var(--space-2) 0; border: 0; background: none; font: inherit; text-align: left; color: var(--text); cursor: pointer; }
+.faq:first-child .question { padding-top: 0; }
+.question > span:first-child { flex: 1; font-size: var(--text-body); font-weight: var(--weight-semibold); line-height: var(--leading-caption); transition: color var(--motion-duration); }
+.question:hover > span:first-child, .faq.open .question > span:first-child { color: var(--thd-orange); }
+.plus { position: relative; flex: 0 0 24px; height: 24px; }
+.plus::before, .plus::after { content: ""; position: absolute; background: var(--thd-orange); }
+.plus::before { left: 0; top: 12px; width: 24px; height: 1px; }
+.plus::after { left: 11.5px; top: 0; width: 1px; height: 24px; transition: transform .35s ease; }
+.faq.open .plus::after { transform: rotate(90deg); }
+.answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.faq.open .answer { grid-template-rows: 1fr; }
+.answer > div { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility .35s; }
+.faq.open .answer > div { visibility: visible; }
+.answer p { padding-bottom: var(--space-2); }
+.awards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.award { display: flex; flex-direction: column; align-items: flex-start; }
+.award svg { width: 48px; height: 48px; margin-bottom: var(--space-3); }
+.award h3 { margin-bottom: var(--space-1); color: var(--text); font-size: var(--text-lead); }
+.award-metric { margin-bottom: var(--space-1); color: var(--thd-orange); font-size: 20px; line-height: 1.4; font-weight: 600; white-space: nowrap; }
+.award-desc { color: var(--text-secondary); }
+.footer { position: relative; padding: var(--space-7) 0 var(--space-4); background: var(--panel-soft); }
+.footer-logo { display: flex; align-items: center; min-height: 65px; font-size: var(--heading); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-display); color: var(--text); white-space: nowrap; }
+.footer .right { display: flex; flex-direction: column; row-gap: var(--space-3); }
+.footer-links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3) var(--space-6); }
+.footer-card { display: flex; flex-direction: column; align-items: flex-start; row-gap: var(--space-1); }
+.footer-link { color: var(--thd-orange); font-size: var(--text-caption); transition: color var(--motion-duration); }
+.footer-linkedin { display: inline-flex; align-items: center; column-gap: 8px; }
+.footer-link:hover { color: var(--thd-orange-hover); }
+.reveal { opacity: 0; transform: translateY(100px); }
+.reveal.in { opacity: 1; transform: none; transition: opacity .8s ease, transform .8s ease; }
+@media screen and (max-width: 900px) {
+:root { --heading: var(--text-project); }
+h2 { font-size: min(var(--text-project), 4.4vw); }
+.container { max-width: 850px; }
+.left { padding-right: 30px; }
+.right { padding-left: 30px; }
+.band { width: calc(50% - 193.75px); }
+.section { padding: var(--space-6) 0; }
+.project { height: 100%; }
+.footer { padding: var(--space-6) 0 var(--space-4); }
+}
+@media screen and (max-width: 700px) {
+.filters { flex-flow: row wrap; gap: var(--space-1) var(--space-3); }
+.hero { padding: var(--space-5) 0 0; }
+.hero-intro { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-4); }
+.hero-metrics { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); margin-top: var(--space-4); }
+h2 { font-size: var(--text-project); }
+.band { display: none; }
+.wrap { display: flex; flex-direction: column; row-gap: var(--space-4); }
+.left { padding-right: 0; }
+.right { padding-left: 0; }
+.sticky { position: static; align-self: stretch; }
+.section { padding: var(--space-6) 0; }
+.awards { grid-template-columns: 1fr; gap: var(--space-3); }
+}
+@media screen and (max-width: 479px) {
+.section { padding: var(--space-5) 0; }
+.projects, .services { display: flex; flex-direction: column; max-width: none; }
+.project, .service { max-width: none; }
+.footer { padding-top: var(--space-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+* { transition: none !important; animation: none !important; }
+}
+:root { --thd-panel: var(--pf-panel); --thd-border: var(--pf-border); --thd-orange-hover: #D95300; --panel-soft: color-mix(in srgb, var(--pf-panel) 50%, var(--pf-bg)); --heading: 32px; }
+.container { max-width: calc(var(--pf-frame) + 48px); padding-inline: var(--pf-gutter); }
+.band { display: none; }
+.section { padding-block: calc(var(--pf-section) * .75); }
+.right { padding-left: 32px; }
+.pf-sub { font-weight: 600; }
+.art { border-radius: 4px; }
+@media (max-width: 700px) {
+.right { padding-left: 0; }
+}
+}
+</style>
+</head>
+<body>
+
+<header class="pf-header"><div class="pf-frame pf-header-row">
+<a class="pf-brand" href="#home">Alexander Sun</a>
+<button class="pf-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="pf-menu"><span></span></button>
+<nav class="pf-primary" id="pf-menu" aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-intro">
+      <div class="hero-top">
+        <h1 class="name">Alex Sun</h1>
+        <p class="hero-role">Product Design &amp; Strategy Leader</p>
+        <p class="hero-lede">I build and scale enterprise platforms and digital products, connecting product strategy, customer experience, and business operations.</p>
+      </div>
+      <div class="experience">
+        <div class="hero-block">
+          <div class="metric-figure">12+</div>
+          <p class="metric-label">Years of design experience</p>
+        </div>
+        <div class="employers">
+          <p class="employers-title">Experience</p>
+          <p class="body-small">Marriott International, Capital One, Monster Government Solutions, Blizzard Entertainment</p>
+          <ul class="logos">
+            <li class="logo marriott" title="Marriott International"><img src="/thehomedepot/assets/images/brands/marriott.ico" alt="Marriott International" width="16" height="16"></li>
+            <li class="logo capital-one" title="Capital One"><img src="/thehomedepot/assets/images/brands/capital-one.ico" alt="Capital One" width="16" height="16"></li>
+            <li class="logo monster" title="Monster"><img src="/thehomedepot/assets/images/brands/monster.ico" alt="Monster" width="16" height="16"></li>
+            <li class="logo blizzard" title="Blizzard Entertainment"><img src="/thehomedepot/assets/images/brands/blizzard.png" alt="Blizzard Entertainment" width="16" height="16"></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="hero-metrics">
+      <div class="hero-card">
+        <div class="stat-head"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><p class="stat-num">6</p></div>
+        <p class="stat-label">Platforms</p>
+        <p class="body-small">Loyalty · Workforce · Risk Management · AI/ML</p>
+      </div>
+      <div class="hero-card">
+        <div class="stat-head"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><p class="stat-num">16</p></div>
+        <p class="stat-label">Stakeholder Groups</p>
+        <p class="body-small">Marketing, Branding, Operations &amp; more</p>
+      </div>
+      <div class="hero-card">
+        <div class="stat-head"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L5 13.5h6L10 22l9-12h-6.5z"/></svg><p class="stat-num">2</p></div>
+        <p class="stat-label">Enterprise Transformations</p>
+        <p class="body-small">Loyalty Integration, Platform Modernization</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="band" aria-hidden="true"></div>
+  <div class="container">
+    <div class="wrap">
+      <div class="left sticky">
+        <div class="section-title">
+          <h2>Selected Work</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter work by category">
+          <button class="filter" type="button" data-filter="ai-ml" aria-pressed="false">AI/ML</button>
+          <button class="filter" type="button" data-filter="growth" aria-pressed="false">Growth &amp; Strategy</button>
+          <button class="filter" type="button" data-filter="transformation" aria-pressed="false">Enterprise Transformation</button>
+          <button class="filter" type="button" data-filter="b2b-saas" aria-pressed="false">B2B / SaaS</button>
+          <button class="filter all" type="button" data-filter="all" aria-pressed="true">View All</button>
+        </div>
+      </div>
+      <div class="right">
+        <div class="projects">
+          <a class="project" data-categories="growth transformation" href="/thehomedepot/marriott-loyalty">
+            <div class="cover"><svg class="art" viewBox="0 0 680 576" role="img" aria-label="Marriott Rewards, The Ritz-Carlton Rewards and Starwood Preferred Guest converging into Marriott Bonvoy" preserveAspectRatio="xMidYMid meet"><rect width="680" height="576" fill="#202020"/><path d="M282 132 C350 132 330 288 400 288" fill="none" stroke="#555" stroke-width="3"/><rect x="32" y="80" width="250" height="104" rx="4" fill="#292929" stroke="#555" stroke-width="2"/><text x="54" y="128" font-size="24" font-weight="600" fill="#fff" text-anchor="start">Marriott</text><text x="54" y="158" font-size="24" font-weight="600" fill="#fff" text-anchor="start">Rewards</text><path d="M282 288 C350 288 330 288 400 288" fill="none" stroke="#555" stroke-width="3"/><rect x="32" y="236" width="250" height="104" rx="4" fill="#292929" stroke="#555" stroke-width="2"/><text x="54" y="284" font-size="24" font-weight="600" fill="#fff" text-anchor="start">The Ritz-Carlton</text><text x="54" y="314" font-size="24" font-weight="600" fill="#fff" text-anchor="start">Rewards</text><path d="M282 444 C350 444 330 288 400 288" fill="none" stroke="#555" stroke-width="3"/><rect x="32" y="392" width="250" height="104" rx="4" fill="#292929" stroke="#555" stroke-width="2"/><text x="54" y="440" font-size="24" font-weight="600" fill="#fff" text-anchor="start">Starwood Preferred</text><text x="54" y="470" font-size="24" font-weight="600" fill="#fff" text-anchor="start">Guest</text><circle cx="400" cy="288" r="7" fill="#fff"/><rect x="400" y="168" width="248" height="240" rx="4" fill="#F96302"/><text x="430" y="276" font-size="38" font-weight="700" fill="#0d0d0d" text-anchor="start">Marriott</text><text x="430" y="324" font-size="38" font-weight="700" fill="#0d0d0d" text-anchor="start">Bonvoy</text></svg></div>
+            <div class="project-title"><p class="pf-sub">Unifying Three Global Loyalty Ecosystems</p><div>Enterprise Transformation · Service Design · Strategy</div></div>
+          </a>
+          <a class="project" data-categories="growth" href="/thehomedepot/free-night-awards">
+            <div class="cover"><svg class="art" viewBox="0 0 680 576" role="img" aria-label="Simplified service blueprint of the Free Night Award lifecycle: Discover, Plan, Redeem, Manage and Stay" preserveAspectRatio="xMidYMid meet"><rect width="680" height="576" fill="#202020"/><text x="40" y="112" font-size="32" font-weight="700" fill="#fff" text-anchor="start">Free Night Award Lifecycle</text><rect x="40" y="148" width="112" height="80" rx="4" fill="#292929" stroke="#555" stroke-width="2"/><text x="96" y="196" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">Discover</text><path d="M96 228V292M96 356V420" stroke="#555" stroke-width="2" stroke-dasharray="6 6" fill="none"/><rect x="54" y="292" width="84" height="64" rx="4" fill="#353535"/><rect x="54" y="420" width="84" height="64" rx="4" fill="#353535"/><rect x="162" y="148" width="112" height="80" rx="4" fill="#292929" stroke="#555" stroke-width="2"/><text x="218" y="196" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">Plan</text><path d="M218 228V292M218 356V420" stroke="#555" stroke-width="2" stroke-dasharray="6 6" fill="none"/><rect x="176" y="292" width="84" height="64" rx="4" fill="#353535"/><rect x="176" y="420" width="84" height="64" rx="4" fill="#353535"/><rect x="284" y="148" width="112" height="80" rx="4" fill="#F96302"/><text x="340" y="196" font-size="21" font-weight="700" fill="#0d0d0d" text-anchor="middle">Redeem</text><path d="M340 228V292M340 356V420" stroke="#555" stroke-width="2" stroke-dasharray="6 6" fill="none"/><rect x="298" y="292" width="84" height="64" rx="4" fill="#353535"/><rect x="298" y="420" width="84" height="64" rx="4" fill="#353535"/><rect x="406" y="148" width="112" height="80" rx="4" fill="#292929" stroke="#555" stroke-width="2"/><text x="462" y="196" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">Manage</text><path d="M462 228V292M462 356V420" stroke="#555" stroke-width="2" stroke-dasharray="6 6" fill="none"/><rect x="420" y="292" width="84" height="64" rx="4" fill="#353535"/><rect x="420" y="420" width="84" height="64" rx="4" fill="#353535"/><rect x="528" y="148" width="112" height="80" rx="4" fill="#292929" stroke="#555" stroke-width="2"/><text x="584" y="196" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">Stay</text><path d="M584 228V292M584 356V420" stroke="#555" stroke-width="2" stroke-dasharray="6 6" fill="none"/><rect x="542" y="292" width="84" height="64" rx="4" fill="#353535"/><rect x="542" y="420" width="84" height="64" rx="4" fill="#353535"/><path d="M40 268H640" stroke="#555" stroke-width="2" stroke-dasharray="8 8" fill="none"/><path d="M40 396H640" stroke="#555" stroke-width="2" stroke-dasharray="8 8" fill="none"/></svg></div>
+            <div class="project-title"><p class="pf-sub">Transforming the Free Night Award Experience</p><div>Loyalty · Product Innovation · Experience Design</div></div>
+          </a>
+          <a class="project" data-categories="transformation b2b-saas" href="/thehomedepot/monster-modernization">
+            <div class="cover"><svg class="art" viewBox="0 0 680 576" role="img" aria-label="Stylized enterprise platform interface with a navigation panel and a structured data grid" preserveAspectRatio="xMidYMid meet"><rect width="680" height="576" fill="#202020"/><rect y="0" width="680" height="56" fill="#292929"/><path d="M0 56H680" stroke="#555" stroke-width="2"/><rect x="24" y="18" width="92" height="20" rx="3" fill="#555"/><rect x="520" y="18" width="40" height="20" rx="3" fill="#353535"/><circle cx="636" cy="28" r="14" fill="#353535"/><rect y="56" width="170" height="520" fill="#292929"/><path d="M170 56V576" stroke="#555" stroke-width="2"/><rect x="32" y="95" width="96" height="10" rx="3" fill="#777"/><rect x="12" y="136" width="146" height="40" rx="4" fill="#F96302"/><rect x="32" y="151" width="84" height="10" rx="3" fill="#0d0d0d"/><rect x="32" y="207" width="80" height="10" rx="3" fill="#777"/><rect x="32" y="263" width="108" height="10" rx="3" fill="#777"/><rect x="32" y="319" width="70" height="10" rx="3" fill="#777"/><rect x="204" y="90" width="170" height="16" rx="3" fill="#bdbdbd"/><rect x="558" y="80" width="88" height="36" rx="4" fill="#F96302"/><rect x="578" y="93" width="48" height="10" rx="3" fill="#0d0d0d"/><rect x="204" y="140" width="442" height="44" fill="#353535"/><rect x="204" y="184" width="442" height="48" fill="#292929"/><rect x="204" y="232" width="442" height="48" fill="#202020"/><rect x="204" y="280" width="442" height="48" fill="#292929"/><rect x="204" y="328" width="442" height="48" fill="#202020"/><rect x="204" y="376" width="442" height="48" fill="#292929"/><rect x="204" y="424" width="442" height="48" fill="#202020"/><rect x="204" y="472" width="442" height="48" fill="#292929"/><path d="M364 140V520" stroke="#555" stroke-width="2"/><path d="M484 140V520" stroke="#555" stroke-width="2"/><path d="M574 140V520" stroke="#555" stroke-width="2"/><path d="M204 140H646M204 184H646M204 520H646" stroke="#555" stroke-width="2"/><rect x="220" y="156" width="90" height="12" rx="3" fill="#bdbdbd"/><rect x="380" y="156" width="60" height="12" rx="3" fill="#bdbdbd"/><rect x="500" y="156" width="44" height="12" rx="3" fill="#bdbdbd"/><rect x="590" y="156" width="40" height="12" rx="3" fill="#bdbdbd"/><rect x="220" y="203" width="110" height="10" rx="3" fill="#555"/><rect x="380" y="203" width="70" height="10" rx="3" fill="#555"/><rect x="500" y="203" width="50" height="10" rx="3" fill="#555"/><rect x="590" y="203" width="44" height="10" rx="3" fill="#555"/><rect x="220" y="251" width="90" height="10" rx="3" fill="#555"/><rect x="380" y="251" width="56" height="10" rx="3" fill="#555"/><rect x="500" y="251" width="40" height="10" rx="3" fill="#555"/><rect x="590" y="251" width="36" height="10" rx="3" fill="#555"/><rect x="220" y="299" width="124" height="10" rx="3" fill="#555"/><rect x="380" y="299" width="64" height="10" rx="3" fill="#555"/><rect x="500" y="299" width="46" height="10" rx="3" fill="#555"/><rect x="590" y="299" width="40" height="10" rx="3" fill="#555"/><rect x="220" y="347" width="100" height="10" rx="3" fill="#555"/><rect x="380" y="347" width="50" height="10" rx="3" fill="#555"/><rect x="500" y="347" width="52" height="10" rx="3" fill="#555"/><rect x="590" y="347" width="32" height="10" rx="3" fill="#555"/><rect x="220" y="395" width="116" height="10" rx="3" fill="#555"/><rect x="380" y="395" width="70" height="10" rx="3" fill="#555"/><rect x="500" y="395" width="36" height="10" rx="3" fill="#555"/><rect x="590" y="395" width="44" height="10" rx="3" fill="#555"/><rect x="220" y="443" width="84" height="10" rx="3" fill="#555"/><rect x="380" y="443" width="60" height="10" rx="3" fill="#555"/><rect x="500" y="443" width="48" height="10" rx="3" fill="#555"/><rect x="590" y="443" width="38" height="10" rx="3" fill="#555"/><rect x="220" y="491" width="104" height="10" rx="3" fill="#555"/><rect x="380" y="491" width="54" height="10" rx="3" fill="#555"/><rect x="500" y="491" width="44" height="10" rx="3" fill="#555"/><rect x="590" y="491" width="40" height="10" rx="3" fill="#555"/></svg></div>
+            <div class="project-title"><p class="pf-sub">Modernizing an Enterprise Workforce Platform</p><div>B2B SaaS · Platform Modernization · Systems Design</div></div>
+          </a>
+          <a class="project" data-categories="ai-ml" href="/thehomedepot/capital-one-ai">
+            <div class="cover"><svg class="art" viewBox="0 0 680 576" role="img" aria-label="Stylized AI evaluation report with two findings and supporting reasoning" preserveAspectRatio="xMidYMid meet"><rect width="680" height="576" fill="#202020"/><rect x="110" y="96" width="460" height="392" rx="4" fill="#292929" stroke="#555" stroke-width="2"/><path d="M166 130Q166 154 190 154Q166 154 166 178Q166 154 142 154Q166 154 166 130Z" fill="#F96302"/><path d="M200 115Q200 126 211 126Q200 126 200 137Q200 126 189 126Q200 126 200 115Z" fill="#F96302"/><text x="228" y="164" font-size="27" font-weight="700" fill="#fff" text-anchor="start">AI Evaluation Report</text><path d="M142 196H538M142 356H538" stroke="#555" stroke-width="2"/><text x="142" y="256" font-size="24" font-weight="500" fill="#fff" text-anchor="start">Control ownership</text><rect x="398" y="229" width="140" height="38" rx="4" fill="#353535"/><text x="468" y="256" font-size="22" font-weight="600" fill="#bdbdbd" text-anchor="middle">Detected</text><text x="142" y="320" font-size="24" font-weight="500" fill="#fff" text-anchor="start">Review frequency</text><rect x="358" y="293" width="180" height="38" rx="4" fill="#F96302"/><text x="448" y="320" font-size="22" font-weight="700" fill="#0d0d0d" text-anchor="middle">Not Detected</text><text x="142" y="398" font-size="24" font-weight="700" fill="#fff" text-anchor="start">Supporting reasoning</text><rect x="142" y="420" width="396" height="8" rx="4" fill="#555"/><rect x="142" y="444" width="280" height="8" rx="4" fill="#555"/></svg></div>
+            <div class="project-title"><p class="pf-sub">Designing Human-Centered AI for the Enterprise</p><div>AI/ML · Enterprise UX · Product Innovation</div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section tinted" id="about">
+  <div class="band" aria-hidden="true"></div>
+  <div class="container">
+    <div class="wrap">
+      <div class="left">
+        <div class="section-title">
+          <h2>About Me</h2>
+        </div>
+      </div>
+      <div class="right">
+        <div class="about-top">
+          <p>I have 12+ years of experience across B2B, B2C, B2B2C, SaaS, enterprise platforms, and AI/ML, with a background in product strategy, enterprise transformation, and behavioral design.</p>
+          <p>I work across business, product, design, engineering, and operations to solve complex problems, shape product direction, and bring solutions into production.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section class="section" id="how-i-work">
+  <div class="band" aria-hidden="true"></div>
+  <div class="container">
+    <div class="wrap">
+      <div class="left">
+        <div class="section-title">
+          <h2>How I Work</h2>
+        </div>
+      </div>
+      <div class="right">
+        <div class="services">
+          <div class="service">
+            <svg viewBox="0 0 70 70" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M35 5L62 33 35 65 8 33z"/><path d="M35 5v60M8 33l27 9 27-9"/></svg>
+            <div><h3 class="service-title">Leadership &amp; Mentorship</h3><div>Mentoring designers and improving how teams approach complex problems.</div></div>
+          </div>
+          <div class="service">
+            <svg viewBox="0 0 70 70" fill="none" stroke="#fff" stroke-width="1.2" aria-hidden="true"><circle cx="25" cy="25" r="18"/><circle cx="45" cy="25" r="18"/><circle cx="35" cy="45" r="18"/><path d="M11 18l20 20M16 12l22 22M24 9l16 16M8 26l15 15"/></svg>
+            <div><h3 class="service-title">Product Strategy &amp; Design</h3><div>Shaping product direction and remaining hands-on through execution.</div></div>
+          </div>
+          <div class="service">
+            <svg viewBox="0 0 70 70" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 20l9-6 9 5v34l-9 6-9-5zM14 25v34M5 20l9 5 9-6M26 15l9-6 9 5v34l-9 6-9-5zM35 20v34M26 15l9 5 9-6M47 10l9-6 9 5v34l-9 6-9-5zM56 15v34M47 10l9 5 9-6"/></svg>
+            <div><h3 class="service-title">Cross-Functional Leadership</h3><div>Bringing teams together to resolve competing priorities and dependencies.</div></div>
+          </div>
+          <div class="service">
+            <svg viewBox="0 0 70 70" fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M35 6l23 12v34L35 64 12 52V18z"/><path d="M12 18l23 12 23-12M35 30v34"/></svg>
+            <div><h3 class="service-title">Experimentation &amp; Growth</h3><div>Applying behavioral design and experimentation to identify product opportunities.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section tinted" id="faq">
+  <div class="band" aria-hidden="true"></div>
+  <div class="container">
+    <div class="wrap">
+      <div class="left">
+        <div class="section-title">
+          <h2>Working With Me</h2>
+        </div>
+      </div>
+      <div class="right">
+        <div class="faq">
+          <h3><button class="question" type="button" id="q1" aria-expanded="false" aria-controls="a1"><span>How do you approach problems that extend beyond digital experiences?</span><span class="plus" aria-hidden="true"></span></button></h3>
+          <div class="answer" id="a1" role="region" aria-labelledby="q1"><div><p>During the Marriott–Starwood integration, I used customer journeys and experience flows to bring stakeholders together, uncover operational dependencies, and identify decisions that needed to be made outside of UX. I use the customer experience as a shared foundation for cross-functional decision-making.</p></div></div>
+        </div>
+        <div class="faq">
+          <h3><button class="question" type="button" id="q2" aria-expanded="false" aria-controls="a2"><span>How do you determine whether a problem requires a people, process, or technology solution?</span><span class="plus" aria-hidden="true"></span></button></h3>
+          <div class="answer" id="a2" role="region" aria-labelledby="q2"><div><p>I look at the intent behind the original request to understand what we're ultimately trying to accomplish. At Marriott, a request to improve the accuracy of missing-stay submissions became an opportunity to automate the resolution process itself.</p></div></div>
+        </div>
+        <div class="faq">
+          <h3><button class="question" type="button" id="q3" aria-expanded="false" aria-controls="a3"><span>How do you balance strategic responsibilities with hands-on design?</span><span class="plus" aria-hidden="true"></span></button></h3>
+          <div class="answer" id="a3" role="region" aria-labelledby="q3"><div><p>At Monster, I audited the existing platform, identified modernization opportunities, and determined which improvements required dedicated initiatives and which could be incorporated into ongoing product development. I remained hands-on throughout the process, translating those priorities into design solutions and working with engineering through implementation.</p></div></div>
+        </div>
+        <div class="faq">
+          <h3><button class="question" type="button" id="q4" aria-expanded="false" aria-controls="a4"><span>How do you work within an established product and design organization?</span><span class="plus" aria-hidden="true"></span></button></h3>
+          <div class="answer" id="a4" role="region" aria-labelledby="q4"><div><p>I bring stakeholders together early to establish direction, then work with smaller groups to resolve specific business and technical dependencies. When priorities conflict, I present alternatives, communicate trade-offs, and advocate for the customer experience.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="section" id="success-metrics">
+  <div class="band" aria-hidden="true"></div>
+  <div class="container">
+    <div class="wrap">
+      <div class="left">
+        <div class="section-title">
+          <h2>Impact Highlights</h2>
+        </div>
+      </div>
+      <div class="right">
+        <div class="awards">
+          <div class="award">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 41h38M8 33l12-12 8 8 14-16M32 13h10v10"/></svg>
+            <h3>Business Impact</h3>
+            <p class="award-metric">$500K revenue risk<br>+30% registrations</p>
+            <p class="award-desc">Revenue protection and customer growth.</p>
+          </div>
+          <div class="award">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="12" height="10" rx="1"/><rect x="32" y="32" width="12" height="10" rx="1"/><path d="M16 11h10a4 4 0 0 1 4 4v2M10 16v10a4 4 0 0 0 4 4h18M28 27l4 3-4 3"/></svg>
+            <h3>Operational Impact</h3>
+            <p class="award-metric">2 weeks → instant<br>$120K/yr</p>
+            <p class="award-desc">Automated resolution and estimated cost savings.</p>
+          </div>
+          <div class="award">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="5"/><circle cx="8" cy="10" r="4"/><circle cx="40" cy="10" r="4"/><circle cx="8" cy="38" r="4"/><circle cx="40" cy="38" r="4"/><path d="M11 13l9 7M37 13l-9 7M11 35l9-7M37 35l-9-7"/></svg>
+            <h3>Product Impact</h3>
+            <p class="award-metric">+40% task completion<br>~25% faster delivery</p>
+            <p class="award-desc">Simplifying workflows and accelerating development.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- CLOSING / FOOTER -->
+<footer class="footer" id="contact">
+  <div class="band" aria-hidden="true"></div>
+  <div class="container">
+    <div class="wrap">
+      <div class="left">
+        <a class="footer-logo" href="#home">Alex Sun</a>
+      </div>
+      <div class="right">
+        <h2>Contact</h2>
+        <div class="footer-links">
+          <div class="footer-card">
+            <div class="body-small">Email</div>
+            <a class="footer-link" href="mailto:alexandersun@gmail.com">alexandersun@gmail.com</a>
+          </div>
+          <div class="footer-card">
+            <div class="body-small">LinkedIn</div>
+            <a class="footer-link footer-linkedin" href="https://www.linkedin.com/in/alexandersun/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.55h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.8-2.84-1.8 0-2.08 1.35-2.08 2.75V21h-4z"/></svg><span>Alexander Sun</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const filters = [...document.querySelectorAll('.filter')];
+  filters.forEach((button) => button.addEventListener('click', () => {
+    const key = button.dataset.filter;
+    filters.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+    document.querySelectorAll('.project').forEach((project) => {
+      project.hidden = key !== 'all' && !project.dataset.categories.split(' ').includes(key);
+    });
+  }));
+
+  // Company icons are 16px bitmaps: size them to 16 *device* pixels so high-DPI screens and browser zoom never upscale them.
+  const fitIcons = () => document.documentElement.style.setProperty('--icon-px', (16 / window.devicePixelRatio) + 'px');
+  fitIcons();
+  addEventListener('resize', fitIcons);
+
+  // One answer open at a time, as in the reference.
+  const faqs = [...document.querySelectorAll('.faq')];
+  faqs.forEach((faq) => faq.querySelector('.question').addEventListener('click', () => {
+    const opening = !faq.classList.contains('open');
+    faqs.forEach((other) => {
+      const on = other === faq && opening;
+      other.classList.toggle('open', on);
+      other.querySelector('.question').setAttribute('aria-expanded', String(on));
+    });
+  }));
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    const targets = document.querySelectorAll(
+      '.hero-top, .experience, .hero-metrics, main .section .section-title > *, ' +
+      '.about-top > *, .projects, .services, #faq .right, .awards');
+    const watcher = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      watcher.unobserve(entry.target);
+      setTimeout(() => entry.target.classList.add('in'), 200);
+    }), { rootMargin: '0px 0px -5% 0px' });
+    targets.forEach((el) => { el.classList.add('reveal'); watcher.observe(el); });
+  }
+</script>
+</body>
+</html>

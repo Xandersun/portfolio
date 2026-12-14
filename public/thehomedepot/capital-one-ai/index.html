@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Designing Human-Centered AI for the Enterprise</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/thehomedepot/assets/css/portfolio.css">
+<script src="/thehomedepot/assets/js/portfolio.js" defer></script>
+<style>
+@layer page {
+:root { --blue: #2c5aa0; --amber: #c2570c; }
+html, body { height: auto; }
+a:hover { color: var(--thd-orange); }
+h1 { font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3rem); line-height: 1.15; font-weight: var(--weight-semibold); }
+.meta { background: var(--panel); border-radius: 4px; padding: var(--space-3); font-size: var(--text-caption); }
+.meta p:first-child { color: var(--text); font-weight: 700; font-size: var(--text-body); }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: var(--space-2); }
+.tags li { border: 1px solid #555; border-radius: 30px; padding: .25rem .8rem; }
+section { margin-top: var(--space-6); }
+.pf-main > section > h2, .split-row > h2, h2.group { font-size: 2rem; line-height: 1.2; font-weight: var(--weight-medium); color: var(--thd-orange); margin-bottom: var(--space-3); }
+.pf-main > section > h2.decision { color: var(--text); font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); max-width: 900px; font-weight: var(--weight-semibold); }
+h2.group { margin-top: var(--space-5); margin-bottom: 0; }
+h2.group + section { margin-top: var(--space-3); }
+h3 { font-size: var(--text-lead); line-height: 1.35; font-weight: 700; margin: var(--space-3) 0 var(--space-1); }
+:is(h3,h4) { font-size: var(--text-body); font-weight: 700; margin-bottom: .4rem; }
+.text { max-width: 900px; }
+.text p, .split-row p, .bullets { color: var(--soft); margin-bottom: var(--space-2); }
+.text p strong { color: var(--text); }
+.bullets { list-style: disc; padding-left: 1.25rem; }
+.bullets li::marker { color: var(--thd-orange); }
+.insights h3 span { color: var(--thd-orange); }
+.wave { height: 14px; margin-top: var(--space-6); background: var(--thd-orange); opacity: .55; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Cpath d='M0 7Q10 0 20 7T40 7' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Cpath d='M0 7Q10 0 20 7T40 7' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") repeat-x; }
+.split-row { display: grid; grid-template-columns: 357px 1fr; gap: 32px; }
+.split-row > div > h3:first-child { margin-top: 0; }
+.closing { font-size: var(--text-lead); line-height: 1.4; font-weight: 700; color: var(--text) !important; border-left: 4px solid var(--thd-orange); padding-left: var(--space-2); }
+figure { margin: var(--space-4) 0; }
+figcaption { margin-top: var(--space-1); text-align: center; font-size: var(--text-caption); color: var(--soft); }
+.kind { display: block; margin-bottom: .6rem; font-size: var(--text-eyebrow); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #9a9a9a; }
+.panelbox { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: var(--space-3); }
+.flowrow + .flowrow { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--border); }
+.flowrow :is(h3,h4) { margin-bottom: var(--space-2); }
+.flowrow ol { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
+.flowrow li { position: relative; border: 1px solid #444; border-radius: 4px; padding: .75rem; font-size: var(--text-caption); line-height: var(--leading-caption); display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.flowrow li + li::before { content: "→"; position: absolute; left: -19px; top: 50%; transform: translateY(-50%); color: var(--thd-orange); }
+.flowrow small { color: #9a9a9a; }
+.flowrow em { margin-top: auto; align-self: flex-start; font-style: normal; font-size: .6875rem; font-weight: 700; border-radius: 20px; padding: .1rem .5rem; }
+.flowrow li.ai { border: 2px solid var(--thd-orange); background: rgba(249, 99, 2, .16); }
+.flowrow li.ai em { background: var(--thd-orange); color: var(--ink); }
+.flowrow li.formal { border: 2px dashed #ddd; }
+.flowrow li.formal em { border: 1px solid #ddd; }
+.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.card { background: var(--panel); border-top: 4px solid var(--thd-orange); border-radius: 4px; padding: var(--space-2); }
+.card p, .layers p, .arch p, .area p, .handoff p { color: var(--soft); font-size: var(--text-caption); }
+.alts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.alt { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: var(--space-3); min-width: 0; }
+.alt.selected { border: 2px solid var(--thd-orange); }
+.badge { position: absolute; top: -.75em; right: 1rem; background: var(--thd-orange); color: var(--ink); font-size: var(--text-eyebrow); font-weight: 700; text-transform: uppercase; padding: .15rem .6rem; border-radius: 20px; }
+.alt :is(h3,h4) { margin-bottom: var(--space-2); }
+.alt > p { margin-top: var(--space-2); font-size: var(--text-caption); color: var(--soft); text-align: center; }
+.alt > .fine { margin-top: .25rem; color: #8f8f8f; }
+.node { border: 1px solid #555; border-radius: 4px; padding: .65rem; text-align: center; font-size: var(--text-caption); }
+.arrow { text-align: center; color: var(--thd-orange); line-height: 1.6; }
+.shared { display: grid; grid-template-columns: 1.7fr 1fr; gap: .75rem; min-height: 180px; }
+.shared .node { display: grid; gap: .6rem; align-content: start; padding: .9rem; }
+.shared .side { border-color: var(--thd-orange); }
+.shared i, .lines i { display: block; height: 12px; border-radius: 4px; background: #444; }
+.shared .side i { height: 22px; }
+.stage { background: #fff; border-radius: 4px; padding: var(--space-3); }
+.crop { position: relative; overflow: hidden; width: 100%; }
+.crop img { position: absolute; max-width: none; height: auto; }
+.shot { position: relative; }
+.shot.wide { max-width: 860px; margin: 0 auto; }
+.pair { display: grid; grid-template-columns: 218fr 368fr; gap: var(--space-5); max-width: 740px; margin: 0 auto; align-items: center; }
+.pair .crop { background: #fff; border-radius: 4px; }
+.pin { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--thd-orange); color: var(--ink); font-size: .8rem; font-weight: 700; }
+.shot .pin { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px var(--panel); }
+.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1.5rem; margin-top: var(--space-3); font-size: var(--text-caption); }
+.keys li { display: flex; align-items: center; gap: .5rem; }
+.layers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.layers li { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: var(--space-2); }
+.layers b { display: block; color: var(--thd-orange); font-size: 1.5rem; }
+.product { background: #fff; color: #1d2b44; border-radius: 4px; padding: var(--space-3); min-height: 130px; }
+.row { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; text-transform: uppercase; font-size: var(--text-caption); color: var(--blue); }
+.row strong { font-size: 2.5rem; line-height: 1; text-transform: none; }
+.meter { height: 12px; margin-top: var(--space-2); background: #dde3ec; border-radius: 4px; }
+.meter i { display: block; width: 87%; height: 100%; background: var(--blue); border-radius: 4px; }
+.lines { display: grid; gap: .5rem; margin-top: var(--space-2); }
+.lines i { background: #dde3ec; }
+.lines i:last-child { width: 65%; }
+.crit { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .8rem 0; font-size: var(--text-caption); }
+.crit + .crit { border-top: 1px solid #dde3ec; }
+.crit b { display: flex; align-items: center; gap: .4rem; flex: none; border-radius: 20px; padding: .2rem .7rem; font-size: .75rem; }
+.crit b i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.green { color: #176b2c; background: #e2f4e6; }
+.red { color: #b3261e; background: #fce8e6; }
+.blue { color: var(--blue); background: #e8f0fb; }
+.amber { color: var(--amber); background: #fdefe2; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--text-caption); margin: var(--space-2) 0 var(--space-3); }
+th, td { text-align: left; vertical-align: top; padding: .9rem .75rem; border-bottom: 1px solid var(--border); overflow-wrap: break-word; }
+thead th { color: var(--thd-orange); border-bottom: 2px solid var(--thd-orange); }
+.two thead th:first-child, .two col:first-child { width: 32%; }
+tr.picked { background: rgba(249, 99, 2, .16); }
+tr.picked td:last-child, .accent { color: var(--thd-orange); font-weight: 700; }
+.tabletitle { margin-top: var(--space-4); font-size: var(--text-lead); }
+figure table { margin: 0; }
+.cross { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 130px 220px; max-width: 900px; margin: 0 auto; }
+.cross svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cross path { fill: none; stroke: var(--thd-orange); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.area { position: relative; background: #1d1d1d; border: 1px solid #444; border-radius: 4px; padding: var(--space-2); text-align: center; }
+.core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 190px; height: 110px; display: grid; place-items: center; text-align: center; background: var(--thd-orange); color: var(--ink); font-weight: 700; border-radius: 60px; padding: .75rem; line-height: 1.25; }
+.handoff { max-width: 620px; margin: 0 auto; }
+.handoff li { position: relative; border: 1px solid #555; border-radius: 4px; padding: .75rem; text-align: center; }
+.handoff li + li { margin-top: 30px; }
+.handoff li + li::before { content: "↓"; position: absolute; bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); color: var(--thd-orange); }
+.summary { margin-top: var(--space-3); }
+footer { display: flex; justify-content: space-between; margin-top: var(--space-6); padding-block: var(--space-3); border-top: 1px solid var(--border); font-size: var(--text-caption); }
+@media (max-width: 900px) {
+.flowrow ol { grid-template-columns: 1fr; }
+.flowrow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+.four, .layers { grid-template-columns: 1fr 1fr; }
+.split-row { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 700px) {
+.alts, .pair, .four, .layers { grid-template-columns: 1fr; }
+.narrowshot { max-width: 250px; width: 100%; margin: 0 auto; }
+.pair { gap: var(--space-3); padding-inline: 10px; }
+.stage { padding: .5rem; }
+.cross { grid-template-columns: 1fr; gap: .75rem; }
+.cross svg { display: none; }
+.core { position: static; transform: none; width: 100%; height: auto; order: -1; }
+thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+table, tbody, tr, th, td { display: block; width: 100% !important; }
+tr { border-bottom: 1px solid var(--border); padding: .5rem 0; }
+th, td { border: 0; padding: .2rem .5rem; }
+tbody th { color: var(--thd-orange); }
+td::before { content: attr(data-h) ": "; color: #9a9a9a; font-weight: 700; }
+}
+.notice { margin-top: var(--space-2); font-size: var(--text-caption); color: var(--soft); border-left: 2px solid var(--thd-orange); padding-left: .75rem; }
+.takeaway { margin: var(--space-2) 0; border-left: 4px solid var(--thd-orange); padding-left: var(--space-2); font-size: var(--text-lead); line-height: 1.4; font-weight: 700; }
+.principle { color: var(--thd-orange) !important; font-weight: 700; text-transform: uppercase; font-size: var(--text-caption); letter-spacing: .04em; }
+.principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: var(--space-3); }
+.principles li { background: var(--panel); border-top: 4px solid #666; border-radius: 4px; padding: var(--space-2); }
+.principles b { font-size: 2rem; line-height: 1; color: var(--thd-orange); }
+.principles h3 { margin-top: var(--space-1); }
+.principles p { font-size: var(--text-caption); color: var(--soft); }
+.principles li:last-child { background: var(--thd-orange); border-color: var(--thd-orange); color: var(--ink); }
+.principles li:last-child b, .principles li:last-child p { color: var(--ink); }
+.blocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: var(--space-2); }
+.blocks .card p, .blocks .card ul { font-size: var(--text-caption); color: var(--soft); margin: 0; }
+.note { font-size: var(--text-caption); color: var(--soft); margin-bottom: var(--space-2); }
+.pf-main > section.supporting > h2.decision { font-size: 1.5rem; }
+.pf-main > section.elevated { background: var(--panel); border-top: 6px solid var(--thd-orange); border-radius: 4px; padding: var(--space-4) var(--space-3); }
+.pf-main > section.flagship { border: 3px solid var(--thd-orange); border-radius: 4px; padding: var(--space-5) var(--space-4); background: #120c08; }
+.pf-main > section.elevated > h2.decision { font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem); }
+.pf-main > section.flagship > h2.decision { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem); line-height: 1.1; }
+.elevated .alt, .elevated .panelbox { background: #1d1d1d; }
+.alt .bullets { margin-top: var(--space-2); font-size: var(--text-caption); color: var(--soft); }
+.alt > .colors { margin: -.75rem 0 var(--space-2); text-align: left; }
+.models :is(h4,h5) { margin-top: var(--space-2); font-size: var(--text-caption); color: var(--thd-orange); }
+.models .alt > :is(h4,h5) + p { margin-top: .2rem; text-align: left; font-size: var(--text-body); color: var(--text); }
+.models .alt > :is(h3,h4) { font-size: var(--text-lead); }
+.boundary { max-width: 640px; margin: 0 auto; }
+.boundary li { position: relative; border: 1px solid #666; border-radius: 4px; padding: var(--space-2); text-align: center; background: var(--panel); }
+.boundary li + li { margin-top: 32px; }
+.boundary li + li::before { content: "↓"; position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); color: var(--thd-orange); }
+.boundary p { font-size: var(--text-caption); color: var(--soft); }
+.boundary li.human { background: #fff; color: var(--ink); border: 4px solid var(--thd-orange); transform: scale(1.06); }
+.boundary li.human p { color: var(--ink); }
+.boundary li.process { border-style: dashed; }
+@media (max-width: 900px) {
+.principles { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+.principles, .blocks { grid-template-columns: 1fr; }
+.pf-main > section.elevated, .pf-main > section.flagship { padding: var(--space-3) .75rem; }
+.boundary li.human { transform: none; }
+}
+.pf-main > h2.group { color: var(--thd-orange); margin: var(--pf-subsection) 0 0; }
+.pf-main > section.split-row { display: flow-root; }
+.pf-hero-artifact { margin-top: var(--pf-subsection); }
+.pf-main > section.elevated, .pf-main > section.flagship { padding: 48px 32px; }
+@media (max-width: 700px) {
+.pf-main > section.elevated, .pf-main > section.flagship { padding: 24px 14px; }
+}
+.pf-main p.rank { margin-bottom: 8px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
+.pf-main .flagship p.rank { display: inline-block; background: var(--thd-orange); color: var(--ink); padding: 4px 12px; border-radius: 4px; }
+.pf-main .elevated p.rank { color: var(--thd-orange); }
+.recap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-bottom: var(--space-3); }
+.recap li { position: relative; }
+.recap li + li::before { content: "→"; position: absolute; left: -21px; top: 50%; transform: translateY(-50%); color: var(--thd-orange); }
+.recap a { display: block; height: 100%; border: 1px solid var(--border); border-radius: 4px; padding: 12px; font-weight: 700; font-size: 14px; }
+.recap a:hover { border-color: var(--thd-orange); }
+.recap li:last-child a { background: var(--thd-orange); border-color: var(--thd-orange); color: var(--ink); }
+.recap b { display: block; font-size: 12px; }
+@media (max-width: 700px) { .recap { grid-template-columns: 1fr; } .recap li + li::before { content: "↓"; left: 50%; top: -22px; transform: none; } }
+.risks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.risks .card { border: 1px solid var(--border); border-top: 4px solid var(--thd-orange); padding: 20px; }
+.pf-main .risks h3 { margin: 0 0 8px; font-size: 18px; }
+.risks p { font-size: 16px; color: var(--soft); }
+.principles li p.sub { color: var(--text); font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+.principles li:nth-child(3) { border: 3px solid var(--thd-orange); border-top-width: 4px; background: #2a1608; }
+.principles li:last-child p.sub { color: var(--ink); }
+.pf-takeaway .kicker { display: block; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--thd-orange); margin-bottom: 4px; }
+@media (max-width: 700px) { .risks { grid-template-columns: 1fr; } }
+.shot .reason-modal { background: #fff; color: #1d2b44; border: 2px solid #7c9cc9; border-radius: 8px; padding: 20px; text-align: left; font-size: 12px; line-height: 1.45; }
+.reason-modal small { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--blue); }
+.rm-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: #173a6b; }
+.rm-head strong { font-size: 17px; }
+.rm-head span { font-size: 22px; line-height: 1; color: #1d2b44; }
+.rm-criterion { font-weight: 700; font-size: 13px; }
+.rm-confidence { display: flex; justify-content: space-between; margin-top: 10px; padding: 10px 12px; background: #f3f5f9; border-radius: 4px; font-weight: 700; }
+.rm-confidence b { color: var(--blue); }
+.rm-finding { display: flex; align-items: center; gap: 12px; margin: 12px 0 4px; padding-left: 10px; border-left: 3px solid var(--blue); font-weight: 700; }
+.rm-finding b { border: 1px solid var(--amber); background: #fdefe2; color: #a34707; border-radius: 20px; padding: 2px 10px; font-size: 10px; text-transform: uppercase; }
+.rm-block { padding: 8px 0; border-bottom: 1px solid #dde3ec; }
+.pf-main .reason-modal p { margin: 2px 0 0; color: #1d2b44; font-size: 12px; max-width: none; }
+.reason-modal mark { background: #fcd9b6; color: inherit; font-weight: 700; padding: 0 2px; border-radius: 2px; }
+.rm-close { margin-top: 12px; padding: 8px; text-align: center; background: #2c5aa0; color: #fff; border-radius: 4px; font-weight: 700; }
+.trace { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 24px; max-width: none !important; }
+.trace li { position: relative; border: 1px solid #666; border-radius: 4px; padding: 12px; font-size: 14px; line-height: 1.4; }
+.trace li + li::before { content: "→"; position: absolute; left: -21px; top: 50%; transform: translateY(-50%); color: var(--thd-orange); }
+.trace strong { display: block; margin-bottom: 4px; }
+.trace span { color: var(--soft); }
+.trace li.judge { background: #fff; color: var(--ink); border: 3px solid var(--thd-orange); }
+.trace li.judge span { color: var(--ink); }
+@media (max-width: 700px) { .trace { grid-template-columns: 1fr; } .trace li + li::before { content: "↓"; left: 50%; top: -22px; transform: none; } }
+.alts.models { grid-template-columns: 1fr 1.35fr; align-items: center; }
+.models .alt > p.terms { margin: 0; text-align: left; font-size: 20px; font-weight: 700; color: var(--text); }
+.models .alt > p.colors { margin: 0 0 12px; }
+.models .alt > p.desc { text-align: left; font-size: 16px; color: var(--text); }
+.models .alt.selected { border-width: 4px; padding: 32px; background: #2a1608; }
+.models .alt.selected > p.terms { font-size: 28px; }
+.models .alt:not(.selected) { opacity: .85; }
+.criteria4, .reuse { display: grid; gap: 16px; }
+.criteria4 { grid-template-columns: 1fr 1fr; }
+.reuse { grid-template-columns: repeat(3, 1fr); }
+.criteria4 .card, .reuse .card { border: 1px solid var(--border); border-top: 4px solid var(--thd-orange); padding: 20px; }
+.criteria4 p, .reuse p { font-size: 16px; color: var(--soft); }
+.terminology .sel { display: inline-block; margin-top: 4px; background: var(--thd-orange); color: var(--ink); border-radius: 20px; padding: 0 8px; font-size: 11px; text-transform: uppercase; }
+.terminology tr.picked { background: rgba(249, 99, 2, .2); font-weight: 700; }
+.zones { max-width: 760px; }
+.zone2 { border-radius: 4px; padding: 24px; }
+.pf-main .zone2 h4 { margin: 0 0 12px; font-size: 20px; }
+.zone2 ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; list-style: disc; padding-left: 20px; }
+.zone2.ai { border: 2px dashed #9a9a9a; }
+.zone2.human { background: #fff; color: var(--ink); border: 3px solid var(--thd-orange); }
+.pf-main .zone2.human h4 { color: var(--ink); }
+.divide { position: relative; margin: 32px 0; border-top: 5px dashed var(--thd-orange); }
+.divide span { position: absolute; left: 50%; top: -2px; transform: translate(-50%, -50%); background: var(--thd-orange); color: var(--ink); border-radius: 4px; padding: 5px 14px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.pf-main .flagship .pf-takeaway.final { font-size: 32px; line-height: 1.3; margin-top: 48px; }
+@media (max-width: 700px) { .alts.models, .criteria4, .reuse, .zone2 ul { grid-template-columns: 1fr; } .models .alt.selected { padding: 20px 14px; } .pf-main .flagship .pf-takeaway.final { font-size: 24px; } }
+.twolayer { max-width: 896px; }
+.shared-layer { border: 3px solid var(--thd-orange); border-radius: 4px; padding: 20px; background: #1a0f07; }
+.domain-layer { border: 1px solid #777; border-radius: 4px; padding: 20px; }
+.pf-main .twolayer h4 { margin: 0 0 12px; text-align: center; }
+.twolayer ul { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.twolayer li { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 12px; font-size: 14px; line-height: 1.45; }
+.twolayer li strong { display: block; margin-bottom: 4px; font-size: 16px; }
+.twolayer li span { color: var(--soft); }
+.twolayer .arrow { text-align: center; color: var(--thd-orange); font-size: 24px; line-height: 1.7; }
+.apps { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+.app { border-radius: 4px; padding: 16px; text-align: center; }
+.app small { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.app.real { background: #fff; color: var(--ink); }
+.app.future { border: 2px dashed #8a8a8a; color: var(--soft); }
+.compare2 { margin-top: 16px; }
+@media (max-width: 700px) { .twolayer ul, .apps { grid-template-columns: 1fr; } }
+.delivered { margin-top: 24px; padding: 20px; border: 1px solid var(--border); border-radius: 4px; }
+.pf-main .delivered h4 { margin: 0 0 8px; }
+.delivered .bullets { color: var(--soft); }
+.delivered .note { margin: 12px 0 0; }
+.dims { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; }
+.dims .card { border: 1px solid var(--border); border-top: 4px solid var(--thd-orange); padding: 20px; }
+.pf-main .dims h3 { margin: 0 0 12px; font-size: 20px; }
+.pf-main .dims p.q { font-weight: 700; font-size: 16px; margin-bottom: 12px; }
+.dims .q span, .dims .pm { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--thd-orange); }
+.dims .pm { color: var(--soft); margin-bottom: 4px; }
+.dims .bullets { font-size: 14px; color: var(--soft); }
+@media (max-width: 700px) { .dims { grid-template-columns: 1fr; } }
+}
+</style>
+</head>
+<body>
+<header class="pf-header"><div class="pf-frame pf-header-row">
+<a class="pf-brand" href="/thehomedepot">Alexander Sun</a>
+<button class="pf-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="pf-menu"><span></span></button>
+<nav class="pf-primary" id="pf-menu" aria-label="Primary"><a href="/thehomedepot#work" aria-current="true">Work</a><a href="/thehomedepot#about">About</a><a href="/thehomedepot#contact">Contact</a></nav>
+</div></header>
+<div class="pf-frame">
+<div class="pf-hero"><div><h1>Designing Human-Centered AI for the Enterprise</h1><p class="pf-headline">Introducing AI into an enterprise workflow without transferring decision authority from the human to the system.</p><p class="pf-description">Establishing a human-in-the-loop AI interaction strategy that balances workflow efficiency, transparency, calibrated trust and human accountability within enterprise risk management.</p></div>
+<div class="pf-meta meta">
+    <p>Sole UX Designer · Production AI feature · Reusable AI interaction architecture</p>
+    <p>Principal UX Designer · Capital One · Enterprise Risk Management · AI Decision Support</p>
+    <ul class="tags" aria-label="Tags"><li>AI Product Strategy</li><li>Human-in-the-Loop AI</li><li>Explainable AI</li><li>Enterprise Systems</li><li>Trust &amp; Transparency</li></ul></div>
+<p class="pf-note">Selected interface artifacts have been recreated to communicate the original design decisions while respecting confidentiality requirements. Diagrams are conceptual.</p></div>
+<div class="pf-hero-artifact"><figure><div class='stage'><div class='shot wide'><div class='crop' style='aspect-ratio:678/589'><img src='/thehomedepot/capital-one-ai/images/workspace.png' alt='Control description authoring form beside an AI Analysis panel with confidence, report findings and attribution' style='width:109.587%;left:-4.720%;top:-21.732%'></div></div></div></figure></div>
+</div>
+<main class="pf-frame pf-main">
+<section class='' id="summary"><h2>Executive Summary</h2><div class='text'><p>Introducing AI into a regulated enterprise environment requires more than making automated capabilities accessible to users.</p><p>It requires establishing an appropriate relationship between AI-generated observations, human judgment and organizational accountability.</p><p>As the sole UX designer on the initiative, I approached the control description evaluator as both an immediate product opportunity and an opportunity to establish interaction principles for future AI capabilities.</p><p>The objective was to help users evaluate control descriptions more effectively without positioning the AI as an authority on their correctness or compliance.</p><p>This required deliberate decisions about how AI entered the workflow, how its reasoning was communicated, how uncertainty was represented and how decision authority remained with the user.</p></div></section><section class='' id="challenge"><h2>Strategic Challenge</h2><div class='text'><h3>Defining the Role of AI in Enterprise Decision-Making</h3><p>Introducing AI into an enterprise workflow is fundamentally a question of decision authority, trust and accountability.</p><p>The opportunity was to use AI to support the evaluation of control descriptions without transferring responsibility for the final judgment from the analyst to the system.</p><p>The challenge extended beyond making AI capabilities accessible. It required defining how AI should participate in an existing decision-making process.</p></div><figure><div class='panelbox'><div class='flowrow'><h4>Traditional Review Workflow</h4><ol><li class=''><small>01</small><strong>Author control description</strong></li><li class=''><small>02</small>Submit for review</li><li class='formal'><small>03</small>Evaluate against requirements<em>Formal human review</em></li><li class=''><small>04</small>Identify deficiencies</li><li class=''><small>05</small>Return for revision</li><li class=''><small>06</small>Resubmit</li></ol></div><div class='flowrow'><h4>AI-Assisted Review Workflow</h4><ol><li class=''><small>01</small><strong>Author control description</strong></li><li class='ai'><small>02</small>Receive AI evaluation<em>AI enters</em></li><li class=''><small>03</small>Examine findings and reasoning</li><li class=''><small>04</small>Revise description as appropriate</li><li class=''><small>05</small>Exercise human judgment</li><li class='formal'><small>06</small>Submit for formal review<em>Formal human review</em></li></ol></div></div><figcaption>Moving evaluation upstream allows analysts to address potential issues during authoring without transferring decision authority to AI.</figcaption></figure></section><section class='' id="insights"><h2>Strategic Risks</h2><div class='text'><p>Experience risks addressed by the design strategy, not documented incidents or research findings.</p></div><div class='risks'><div class='card'><h3>Workflow Disruption</h3><p>Introducing AI as a separate experience can interrupt the primary task and disconnect assistance from its context.</p></div><div class='card'><h3>Limited Transparency</h3><p>Presenting findings without accessible reasoning can make them difficult to evaluate.</p></div><div class='card'><h3>False Certainty</h3><p>Confidence indicators can be misinterpreted as measures of correctness.</p></div><div class='card'><h3>Misplaced Authority</h3><p>Prescriptive terminology and visual cues can imply that the system has made a decision that remains the responsibility of the human.</p></div></div></section><section class='' id="principles"><h2>Four Connected Experience Principles</h2><ol class='principles'><li><b>01</b><h3>Integrate</h3><p class='sub'>Bring AI into the workflow.</p><p>Position AI assistance within the existing authoring experience so evaluation remains connected to the task it supports.</p></li><li><b>02</b><h3>Explain</h3><p class='sub'>Make reasoning accessible.</p><p>Provide progressively disclosed reasoning and supporting context so analysts can examine findings without overwhelming the primary workflow.</p></li><li><b>03</b><h3>Calibrate</h3><p class='sub'>Distinguish confidence from correctness.</p><p>Communicate AI confidence without implying that a finding is necessarily accurate or that a control satisfies business requirements.</p></li><li><b>04</b><h3>Preserve Decision Authority</h3><p class='sub'>Distinguish observation from judgment.</p><p>Use terminology and visual semantics that communicate what the AI has detected without implying that the system has determined the final outcome.</p></li></ol><div class='text'><p>These principles guided the individual design decisions and established a consistent relationship between the AI, the user and the underlying business process.</p><p>The decisions were not independent interface improvements. Together, they defined how AI should participate in the enterprise workflow.</p></div><p class='pf-takeaway'><span class='kicker'>Strategic principle</span>AI can contribute to a decision without becoming the decision-maker.</p></section><div class='wave'></div><h2 class='group'>Four Strategic Decisions</h2><section class='supporting' id="decision-1"><p class='rank'>Supporting decision</p><h2 class='decision pf-h2-plain'>Decision 01 — Integrating AI Into the Existing Workflow</h2><div class='text'><p class='principle'>Strategic principle: Integrate</p><p>I chose to introduce AI assistance within the existing control-authoring workspace rather than create a separate destination for interacting with the AI.</p><p>This maintained the relationship between the information being evaluated, the AI-generated observations and the user's ongoing work.</p><p>The objective was to make AI part of the enterprise workflow rather than establish a parallel workflow that users would need to manage independently.</p><h3>Strategic trade-off</h3><p>A separate conversational experience offers greater flexibility but introduces additional interaction and context-management requirements.</p><p>An integrated experience provides more focused assistance within the context of the task.</p></div><figure><div class='alts'><div class='alt'><h4>Alternative A — Separate AI Experience</h4><div class='node'>Control authoring workspace</div><div class='arrow' aria-hidden='true'>↓</div><div class='node'>Navigate to AI interface</div><div class='arrow' aria-hidden='true'>↓</div><div class='node'>Review findings</div><div class='arrow' aria-hidden='true'>↓</div><div class='node'>Return to authoring workspace</div></div><div class='alt selected'><span class='badge'>Selected direction</span><h4>Alternative B — Integrated Decision-Support Workspace</h4><div class='shared'><div class='node'><i></i><i></i><i></i><i></i></div><div class='node side'><i></i><i></i><i></i></div></div><p>Control authoring and AI evaluation displayed together within a shared workspace.</p></div></div><figcaption>Conceptual comparison of a separate AI experience and an integrated decision-support workspace.</figcaption></figure><figure><div class='stage'><div class='shot wide'><div class='crop' style='aspect-ratio:678/589'><img src='/thehomedepot/capital-one-ai/images/workspace.png' alt='Control description authoring form beside an AI Analysis panel with confidence, report findings and attribution' style='width:109.587%;left:-4.720%;top:-21.732%'></div></div></div><figcaption>Integrating evaluation into the primary workspace preserves task context and makes AI feedback directly actionable.</figcaption></figure></section><section class='supporting' id="decision-2"><p class='rank'>Supporting decision</p><h2 class='decision pf-h2-plain'>Decision 02 — Making AI Reasoning Accessible</h2><div class='text'><p class='principle'>Strategic principle: Explain</p><h3>Transparency Without Disrupting the Workflow</h3><p>Analysts need sufficient information to evaluate AI findings without being overwhelmed by supporting details during routine authoring.</p><p>I used progressive disclosure to separate the initial evaluation from its supporting reasoning, allowing analysts to examine individual findings when additional context was needed.</p><p><strong>Strategic trade-off:</strong> Provide sufficient transparency to support informed judgment without introducing unnecessary friction into the primary workflow.</p></div><figure><ol class='layers'><li><b>1</b><div><h4>Evaluation Context</h4><p>What the system is evaluating.</p></div></li><li><b>2</b><div><h4>Evaluation Findings</h4><p>What the AI has identified against individual criteria.</p></div></li><li><b>3</b><div><h4>Supporting Evidence</h4><p>Relevant reasoning, attribution and policy references.</p></div></li><li><b>4</b><div><h4>Human Response</h4><p>The analyst examines the information and determines the appropriate next action.</p></div></li></ol><figcaption>Conceptual layers of AI-generated information, from evaluation context to human response.</figcaption></figure><figure><div class='panelbox'><div class='pair'><div class='shot narrowshot'><div class='crop' style='aspect-ratio:218/421'><img src='/thehomedepot/capital-one-ai/images/workspace.png' alt='AI Analysis panel with confidence level, detected and not detected findings, and attribution' style='width:340.826%;left:-220.642%;top:-67.458%'></div><b class='pin' style='left:100%;top:73%'>1</b><b class='pin' style='left:100%;top:33%'>2</b><b class='pin' style='left:0%;top:6%'>5</b></div><div class='shot'><div class='reason-modal' role='img' aria-label='Evaluation Reasoning modal: Review Frequency, Not Detected, Medium confidence'><div class='rm-head'><strong>Evaluation Reasoning</strong><span aria-hidden='true'>×</span></div><small>Evaluation criterion</small><div class='rm-criterion'>Review Frequency</div><div class='rm-confidence'><span>Confidence</span><b>Medium</b></div><div class='rm-finding'><span>Finding</span><b>Not Detected</b></div><div class='rm-block'><small>Control Description</small><p>The control owner periodically reviews outstanding exception items and reconciles identified discrepancies.</p></div><div class='rm-block'><small>Referenced Text</small><p>"The control owner <mark>periodically</mark> reviews outstanding exception items"</p></div><div class='rm-block'><small>Reasoning</small><p>The description indicates that reviews occur periodically but does not identify a specific review frequency or triggering condition.</p></div><div class='rm-block'><small>Evaluation Consideration</small><p>The absence of a defined review frequency may create ambiguity about when the control is performed.</p></div><div class='rm-block'><small>Human Review</small><p>Consider whether the description sufficiently communicates the expected review frequency.</p></div><div class='rm-close'>Close</div></div><b class='pin' style='left:100%;top:12%'>3</b><b class='pin' style='left:100%;top:63%'>4</b></div></div><ol class='keys'><li><b class='pin'>1</b>Separation of findings from supporting information.</li><li><b class='pin'>2</b>Predictable evaluation structure.</li><li><b class='pin'>3</b>Progressive disclosure.</li><li><b class='pin'>4</b>Access to reasoning.</li><li><b class='pin'>5</b>Preservation of the primary authoring context.</li></ol></div><figcaption>Illustrative reconstruction of AI reasoning within a control description evaluation workflow.</figcaption></figure><ol class='trace' aria-label='Signal-to-judgment trace'><li class=''><strong>Control Description</strong><span>Information being evaluated.</span></li><li class=''><strong>AI Observation</strong><span>Identified finding and confidence.</span></li><li class=''><strong>Supporting Reasoning</strong><span>Context available for further examination.</span></li><li class='judge'><strong>Analyst Judgment</strong><span>Interpretation and determination of appropriate action.</span></li></ol></section><section class='elevated' id="decision-3"><p class='rank'>Primary decision</p><h2 class='decision pf-h2-plain'>Decision 03 — Confidence Is Not Correctness</h2><div class='text'><p class='principle'>Strategic principle: Calibrate</p><h3>Communicating Confidence Without Implying Accuracy</h3><p>Numerical confidence indicators can introduce an impression of precision that users may interpret as a measure of correctness.</p><p>I chose qualitative confidence levels to communicate relative confidence without presenting an exact numerical value that could be mistaken for an accuracy or compliance score.</p></div><h3>Confidence Presentation Comparison</h3><figure><div class='alts'><div class='alt'><h4>Numerical Confidence</h4><div class='product'><div class='row'><span>AI Confidence</span><strong>87%</strong></div><div class='meter'><i></i></div></div><p class='fine'>Illustrative numerical example</p><p>A precise numerical value can be misinterpreted as a measure of accuracy or correctness.</p></div><div class='alt selected'><span class='badge'>Selected</span><h4>Qualitative Confidence</h4><div class='product'><div class='row'><span>AI Confidence</span><strong>High</strong></div></div><p class='fine'>High / Medium / Low</p><p>Communicates relative confidence without presenting an exact numerical value.</p></div></div></figure><figure><table class='matrix'><thead><tr><th scope='col'>Consideration</th><th scope='col'>Numerical Confidence</th><th scope='col'>Qualitative Confidence</th></tr></thead><tbody><tr><th scope='row'>Apparent precision</th><td data-h='Numerical Confidence'>Higher</td><td data-h='Qualitative Confidence'>Lower</td></tr><tr><th scope='row'>Distinction from analytical metrics</th><td data-h='Numerical Confidence'>Less explicit</td><td data-h='Qualitative Confidence'>More explicit</td></tr><tr><th scope='row'>Interpretation requirements</th><td data-h='Numerical Confidence'>Requires numerical context</td><td data-h='Qualitative Confidence'>Communicates a relative level</td></tr><tr><th scope='row'>Risk of implying accuracy</th><td data-h='Numerical Confidence'>Potentially greater</td><td data-h='Qualitative Confidence'>Reduced apparent precision</td></tr><tr><th scope='row'>Selected direction</th><td data-h='Numerical Confidence'></td><td data-h='Qualitative Confidence'><strong class='accent'>Qualitative</strong></td></tr></tbody></table><figcaption>Conceptual comparison of numerical and qualitative confidence presentation.</figcaption></figure><div class='text'><h3>Acknowledging the Trade-Off</h3><p>Qualitative confidence reduces the appearance of numerical precision but does not eliminate the possibility of overreliance.</p><p>A high-confidence finding can still be incorrect, and a low-confidence finding can still warrant investigation.</p><p>Confidence should be interpreted alongside the finding, its supporting reasoning and the analyst's domain knowledge.</p><p class='pf-takeaway'><span class='kicker'>Strategic principle</span>Confidence informs judgment. It does not replace it.</p></div></section><section class='flagship' id="decision-4"><p class='rank'>Signature decision</p><h2 class='decision pf-h2-plain'>Decision 04 — Observation Is Not Authority</h2><div class='text'><p class='principle'>Strategic principle: Preserve Decision Authority</p><h3>Preserving Human Decision Authority</h3><p>The terminology and visual semantics used to communicate AI findings influence how users interpret the role of the system.</p><p>Conventional Pass / Fail terminology can imply that an evaluation has reached a definitive conclusion. Similarly, familiar green and red visual conventions can reinforce the perception of approval or rejection.</p><p>I chose Detected / Not Detected and blue/orange visual semantics to distinguish AI observations from decisions that remained the responsibility of the analyst.</p><p>The objective was not simply to communicate an evaluation result, but to communicate the appropriate authority of that result.</p></div><h3>Terminology &amp; Visual Semantics</h3><figure><div class='alts models'><div class='alt'><h4>Verdict-Based Framing</h4><p class='terms'>Pass / Fail</p><p class='colors'>Green / Red</p><div class='product'><div class='crit'><span>Criterion: Control ownership identified</span><b class='green'><i></i>PASS</b></div><div class='crit'><span>Criterion: Monitoring frequency identified</span><b class='red'><i></i>FAIL</b></div></div><p class='desc'>Communicates a determination that may be interpreted as approval or rejection.</p></div><div class='alt selected'><span class='badge'>Selected</span><h4>Observation-Based Framing</h4><p class='terms'>Detected / Not Detected</p><p class='colors'>Blue / Orange</p><div class='product'><div class='crit'><span>Criterion: Control ownership identified</span><b class='blue'><i></i>DETECTED</b></div><div class='crit'><span>Criterion: Monitoring frequency identified</span><b class='amber'><i></i>NOT DETECTED</b></div></div><p class='desc'>Communicates an AI finding that remains subject to human interpretation.</p></div></div><figcaption>Illustrative comparison of verdict-based and observation-based framing.</figcaption></figure><h3>Strategic Evaluation Criteria</h3><div class='criteria4'><div class='card'><h4>Decision Authority</h4><p>Does the presentation preserve human ownership of the judgment?</p></div><div class='card'><h4>Semantic Accuracy</h4><p>Does the terminology accurately represent the role of AI?</p></div><div class='card'><h4>Interpretive Clarity</h4><p>Can analysts readily understand the finding?</p></div><div class='card'><h4>Reusability</h4><p>Can the approach inform other AI-assisted enterprise workflows?</p></div></div><h3>Decision Comparison</h3><figure><table class='terminology'><thead><tr><th scope='col'>Approach</th><th scope='col'>Interpretation</th><th scope='col'>Strategic limitation</th></tr></thead><tbody><tr><th scope='row'>Pass / Fail</th><td data-h='Interpretation'>Evaluative verdict</td><td data-h='Strategic limitation'>May imply a definitive judgment</td></tr><tr><th scope='row'>Present / Missing</th><td data-h='Interpretation'>Presence or absence</td><td data-h='Strategic limitation'>May imply certainty about the underlying information</td></tr><tr><th scope='row'>Found / Not Found</th><td data-h='Interpretation'>Retrieval result</td><td data-h='Strategic limitation'>May suggest a search rather than an evaluation</td></tr><tr class='picked'><th scope='row'>Detected / Not Detected <span class='sel'>Selected</span></th><td data-h='Interpretation'>System observation</td><td data-h='Strategic limitation'>Requires interpretation within the broader context</td></tr></tbody></table><figcaption>Conceptual comparison of terminology approaches and their implications for perceived decision authority. Not every alternative is presented as formally evaluated during the original project.</figcaption></figure><div class='text'><h3>Strategic Trade-Off</h3><p>Familiar evaluation conventions provide recognizable visual shorthand, but their established meanings can imply greater authority than an assistive AI system should communicate.</p><p>The selected approach prioritizes an accurate representation of the system's role over conventional verdict-based framing.</p></div><h3>Decision Authority Boundary</h3><figure class='zones' aria-label='AI assistance and human accountability separated by the decision authority boundary'><div class='zone2 ai'><h4>AI Assistance</h4><ul><li>Evaluate control descriptions.</li><li>Surface detected or not-detected findings.</li><li>Communicate confidence.</li><li>Provide supporting reasoning.</li></ul></div><div class='divide'><span>Decision Authority Boundary</span></div><div class='zone2 human'><h4>Human Accountability</h4><ul><li>Interpret findings in context.</li><li>Apply domain knowledge.</li><li>Determine whether revisions are necessary.</li><li>Continue through the established review process.</li></ul></div><figcaption>Conceptual representation of the boundary between system assistance and human responsibility.</figcaption></figure><h3>Reusable AI Experience Principles</h3><div class='text'><p>Principles that can inform future AI capabilities, not evidence of verified enterprise-wide adoption.</p></div><div class='reuse'><div class='card'><h4>Separate Observation From Judgment</h4><p>Communicate what the system identifies without implying a final determination.</p></div><div class='card'><h4>Align Visual Semantics With System Authority</h4><p>Avoid visual conventions that communicate authority beyond the system's intended role.</p></div><div class='card'><h4>Support Interpretation With Context</h4><p>Pair findings with accessible reasoning and confidence information.</p></div></div><p class='pf-takeaway final'>The system communicates what it observes. The human determines what that observation means.</p></section><div class='wave'></div><section class='' id="strategy"><h2>From Individual Feature to Reusable AI Architecture</h2><div class='text'><p>The immediate objective was to introduce AI-assisted control description evaluation. The broader opportunity was to establish experience principles that could inform future AI-assisted enterprise workflows.</p><p>Rather than treating each AI capability as an independent interaction design problem, the approach establishes a consistent relationship between system assistance, human interpretation and decision responsibility.</p></div><ol class='recap' aria-label='AI interaction strategy'><li><a href='#decision-1'><b>01</b>Integrate</a></li><li><a href='#decision-2'><b>02</b>Explain</a></li><li><a href='#decision-3'><b>03</b>Calibrate</a></li><li><a href='#decision-4'><b>04</b>Preserve Decision Authority</a></li></ol><h3>Shared Architecture, Context-Specific Application</h3><figure class='twolayer' aria-label='Shared AI experience architecture applied through domain-specific requirements to control description evaluation, with potential future applications as a conceptual extension'><div class='shared-layer'><h4>Shared AI Experience Architecture</h4><ul><li><strong>Contextual Assistance</strong><span>Integrate AI into the workflow it supports.</span></li><li><strong>Accessible Reasoning</strong><span>Provide supporting context through progressive disclosure.</span></li><li><strong>Calibrated Confidence</strong><span>Communicate confidence without implying correctness.</span></li><li><strong>Human Decision Authority</strong><span>Distinguish system observations from human judgment.</span></li></ul></div><div class='arrow' aria-hidden='true'>↓</div><div class='domain-layer'><h4>Domain-Specific Application</h4><ul><li>Workflow structure and evaluation triggers.</li><li>Business rules and evaluation criteria.</li><li>Supporting information and evidence.</li><li>Human responsibilities and review requirements.</li></ul></div><div class='arrow' aria-hidden='true'>↓</div><div class='apps'><div class='app real'><small>Application</small><strong>Control Description Evaluation</strong></div><div class='app future'><small>Conceptual extension</small><strong>Potential future AI-assisted workflows</strong></div></div><figcaption>Reusable AI experience principles derived from the control description evaluation design.</figcaption></figure><p class='pf-takeaway'><span class='kicker'>Strategic principle</span>Standardize the relationship between AI and human judgment while allowing individual workflows to reflect their business context.</p><h3>Defining What Should Be Shared</h3><table class='compare2'><thead><tr><th scope='col'>Shared experience principles</th><th scope='col'>Context-specific requirements</th></tr></thead><tbody><tr><th scope='row'>Observation-based terminology</th><td data-h='Context-specific requirements'>Domain-specific evaluation criteria</td></tr><tr><th scope='row'>Appropriate visual semantics</th><td data-h='Context-specific requirements'>Workflow structure and layout</td></tr><tr><th scope='row'>Confidence presentation</th><td data-h='Context-specific requirements'>Meaning and interpretation of confidence</td></tr><tr><th scope='row'>Progressive disclosure of reasoning</th><td data-h='Context-specific requirements'>Supporting information and evidence</td></tr><tr><th scope='row'>Human decision authority</th><td data-h='Context-specific requirements'>Review responsibilities and approval requirements</td></tr></tbody></table><div class='text'><p>Consistency does not require identical AI experiences. It requires a coherent set of principles governing how assistance is presented, interpreted and acted upon.</p></div><p class='note'>Reusable design principles; adoption across additional products or features has not been verified.</p></section><section class='' id="alignment"><h2>Cross-Functional Strategic Leadership</h2><div class='blocks three'><div class='card'><h4>Defining the Role of AI</h4><p>I approached the introduction of AI as a question of how system capabilities should support existing human responsibilities, rather than simply how AI-generated information should be presented.</p></div><div class='card'><h4>Translating Strategic Principles Into Product Decisions</h4><p>I translated considerations around trust, transparency and decision authority into concrete interaction decisions, including confidence presentation, evaluation terminology and visual semantics.</p></div><div class='card'><h4>Connecting Design Strategy to Implementation</h4><p>I translated these decisions into interface designs, interaction specifications and implementation guidance, connecting the intended experience with practical product delivery.</p></div></div><figure><div class='cross'><svg viewBox='0 0 100 100' preserveAspectRatio='none' aria-hidden='true'><path d='M25 20H75V80H25Z M25 20L75 80 M75 20L25 80'/></svg><div class='area a0'><h4>Product</h4><p>Business objectives, product requirements and workflow priorities.</p></div><div class='area a1'><h4>Methodology</h4><p>Control evaluation criteria, domain requirements and interpretation.</p></div><div class='area a2'><h4>Engineering</h4><p>Technical capabilities, implementation constraints and system behavior.</p></div><div class='area a3'><h4>UX</h4><p>Interaction architecture, information hierarchy, transparency and human accountability.</p></div><div class='core'>AI-Assisted Control Evaluation</div></div><figcaption>Cross-functional considerations shaping the relationship between enterprise requirements, AI capabilities and analyst decision-making.</figcaption></figure><h3>From Strategic Principle to Implementation</h3><figure><ol class='handoff'><li><h4>Strategic Principles</h4><p>Human accountability, transparency and calibrated trust.</p></li><li><h4>Interaction Architecture</h4><p>Contextual assistance, structured findings and supporting reasoning.</p></li><li><h4>Component Specifications</h4><p>Confidence indicators, evaluation statuses and reasoning presentation.</p></li><li><h4>Engineering Implementation</h4><p>Production AI decision-support experience.</p></li></ol><figcaption>Conceptual design-to-engineering handoff, from strategic principles to implementation.</figcaption></figure><table class='compare2'><thead><tr><th scope='col'>Strategic principle</th><th scope='col'>Experience requirement</th></tr></thead><tbody><tr><th scope='row'>Contextual assistance</th><td data-h='Experience requirement'>AI evaluation remains connected to the primary authoring workflow</td></tr><tr><th scope='row'>Accessible reasoning</th><td data-h='Experience requirement'>Supporting reasoning is available without overwhelming the primary experience</td></tr><tr><th scope='row'>Calibrated confidence</th><td data-h='Experience requirement'>High / Medium / Low confidence is distinguishable from evaluation correctness</td></tr><tr><th scope='row'>Human decision authority</th><td data-h='Experience requirement'>Detected / Not Detected findings remain distinct from approval or rejection</td></tr></tbody></table><p class='note'>A retrospective summary of experience requirements, not an original technical specification.</p><div class='text'><h3>Strategic Trade-Off</h3><p>Reusable AI patterns must provide sufficient consistency to establish understandable expectations without imposing interaction models that conflict with individual business workflows.</p><p>The objective is to preserve the underlying principles while allowing implementation to respond to the needs of each application.</p></div><p class='pf-takeaway'>The opportunity extends beyond designing individual AI features to establishing a consistent relationship between AI assistance and human responsibility.</p></section><div class='wave'></div><section id="impact"><h2>Impact — Strengthening Human Judgment Through AI</h2><div class='text'><p>The resulting experience integrated AI-assisted evaluation into the control authoring workflow while maintaining a clear distinction between system observations and human judgment.</p><p>The design addressed the immediate product requirements while establishing experience principles that could inform future AI-assisted enterprise workflows.</p></div><h3>Product Contributions</h3><div class='blocks three'><div class='card'><h4>Contextual AI Assistance</h4><p>Integrated AI evaluation into the existing authoring experience, keeping findings connected to the information being evaluated.</p></div><div class='card'><h4>Informed Human Judgment</h4><p>Established interaction patterns for examining supporting reasoning, interpreting confidence and evaluating AI findings within their broader context.</p></div><div class='card'><h4>Clear Decision Authority</h4><p>Used observation-based terminology and visual semantics to distinguish AI evaluation from human judgment.</p></div></div><div class='delivered'><h4>Delivered</h4><ul class='bullets'><li>AI evaluation was incorporated into the control-authoring experience.</li><li>Engineering handoff was completed on schedule, including specifications for the reasoning experience and associated components.</li></ul><p class='note'>Formal post-launch measurement was not established, so long-term efficiency improvements were not quantified at scale.</p></div></section><section id="measures"><h2>Measuring Enterprise AI Effectiveness</h2><div class='text'><p>The effectiveness of enterprise AI cannot be evaluated through adoption or acceptance rates alone. Productivity improvements must be considered alongside decision quality, appropriate reliance and continued human accountability.</p></div><figure><div class='dims'><div class='card'><h3>Workflow Effectiveness</h3><p class='q'><span>Strategic question</span>Does AI assistance improve the efficiency of the authoring and review process?</p><p class='pm'>Proposed measures</p><ul class='bullets'><li>Time from initial authoring to review readiness.</li><li>Number of revision cycles.</li><li>Review effort required per control description.</li></ul></div><div class='card'><h3>Decision Quality</h3><p class='q'><span>Strategic question</span>Does AI assistance improve the quality of information entering formal review?</p><p class='pm'>Proposed measures</p><ul class='bullets'><li>Downstream review acceptance rates.</li><li>Recurring missing or ambiguous information.</li><li>Rework resulting from inaccurate or incomplete evaluations.</li></ul></div><div class='card'><h3>Calibrated Trust</h3><p class='q'><span>Strategic question</span>Are analysts interpreting AI findings appropriately rather than automatically accepting or dismissing them?</p><p class='pm'>Proposed measures</p><ul class='bullets'><li>Reasoning inspection patterns across confidence levels.</li><li>Targeted revisions following AI findings.</li><li>Acceptance and dismissal patterns evaluated against independently assessed finding accuracy.</li></ul></div><div class='card'><h3>Strategic Scalability</h3><p class='q'><span>Strategic question</span>Can the experience architecture support additional AI capabilities without unnecessary duplication?</p><p class='pm'>Proposed measures</p><ul class='bullets'><li>Reuse of established interaction patterns.</li><li>Design and implementation effort for subsequent capabilities.</li><li>Consistency of AI semantics and decision authority across workflows.</li></ul></div></div><figcaption>Proposed measurement framework for evaluating AI-assisted enterprise workflows. These measures represent future evaluation opportunities rather than verified post-launch results.</figcaption></figure></section><section id="guardrails"><h2>Balancing Efficiency With Quality</h2><table class='compare2'><thead><tr><th scope='col'>Optimization objective</th><th scope='col'>Complementary guardrail</th></tr></thead><tbody><tr><th scope='row'>Faster authoring</th><td data-h='Complementary guardrail'>Maintain downstream review quality</td></tr><tr><th scope='row'>Fewer revision cycles</th><td data-h='Complementary guardrail'>Maintain completeness and accuracy</td></tr><tr><th scope='row'>Increased AI utilization</th><td data-h='Complementary guardrail'>Evaluate appropriate reliance</td></tr><tr><th scope='row'>Greater pattern reuse</th><td data-h='Complementary guardrail'>Preserve domain-specific requirements</td></tr></tbody></table><div class='text'><p>An improvement in one measure does not necessarily represent an improvement in the overall system. Evaluating these measures together helps distinguish meaningful business value from improvements that introduce downstream risks.</p></div></section><section id="contribution"><h2>Individual Strategic Contribution</h2><div class='text'><p>My own contribution, distinct from the broader product delivery and organizational outcomes.</p></div><div class='blocks three'><div class='card'><h4>Defining the Role of AI</h4><p>Established an experience direction centered on system assistance rather than automated judgment.</p></div><div class='card'><h4>Translating Strategy Into Product Design</h4><p>Connected considerations around transparency, confidence and accountability to concrete interaction and visual design decisions.</p></div><div class='card'><h4>Establishing a Reusable Foundation</h4><p>Abstracted feature-specific design decisions into experience principles that could inform subsequent AI-assisted workflows.</p></div></div></section><section id="reflection"><h2>Strategic Reflection</h2><div class='text'><p>Introducing AI into an enterprise workflow requires more than making its capabilities accessible. It requires defining how those capabilities should contribute to existing responsibilities, decisions and business processes.</p><p>The opportunity is to improve the effectiveness of human judgment without transferring responsibility for that judgment to the system.</p></div><p class='pf-takeaway'>The measure of enterprise AI is not how often its output is accepted, but how effectively it supports informed human judgment.</p></section>
+</main>
+<div class="pf-frame">
+<a class="pf-next" href="/thehomedepot#work"><span class="pf-next-label">Portfolio overview</span><span class="pf-next-title">← Back to all case studies</span></a>
+<footer class="pf-footer"><a href="/thehomedepot#work">← Work</a><a href="#">Back to top ↑</a></footer>
+</div>
+</body>
+</html>
